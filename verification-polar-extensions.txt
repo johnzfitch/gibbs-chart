@@ -1,0 +1,379 @@
+
+============================================================================================
+0.  CARRIERS BUILT FROM SCRATCH -- sanity
+============================================================================================
+  H_3(O): Jordan identity, dim=27 rank=3                         claim=0                  got=3.55e-14         OK
+  H_3(O): unit                                                   claim=0                  got=0.00e+00         OK
+  H_3(O): trace form associative                                 claim=0                  got=1.78e-15         OK
+  H_3(O): tr(e) = r                                              claim=0                  got=0.00e+00         OK
+  H_3(O): eigenvalues reproduce the element                      claim=0                  got=4.44e-16         OK
+  Herm_3(C): Jordan identity, dim=9 rank=3                       claim=0                  got=4.44e-16         OK
+  Herm_3(C): unit                                                claim=0                  got=0.00e+00         OK
+  Herm_3(C): trace form associative                              claim=0                  got=1.33e-15         OK
+  Herm_3(C): tr(e) = r                                           claim=0                  got=0.00e+00         OK
+  Herm_3(C): eigenvalues reproduce the element                   claim=0                  got=2.22e-16         OK
+  Sym_3(R): Jordan identity, dim=6 rank=3                        claim=0                  got=1.33e-15         OK
+  Sym_3(R): unit                                                 claim=0                  got=0.00e+00         OK
+  Sym_3(R): trace form associative                               claim=0                  got=4.44e-16         OK
+  Sym_3(R): tr(e) = r                                            claim=0                  got=0.00e+00         OK
+  Sym_3(R): eigenvalues reproduce the element                    claim=0                  got=1.11e-16         OK
+  R^6: Jordan identity, dim=6 rank=6                             claim=0                  got=2.78e-17         OK
+  R^6: unit                                                      claim=0                  got=0.00e+00         OK
+  R^6: trace form associative                                    claim=0                  got=0.00e+00         OK
+  R^6: tr(e) = r                                                 claim=0                  got=0.00e+00         OK
+  R^6: eigenvalues reproduce the element                         claim=0                  got=0.00e+00         OK
+  R+R^5: Jordan identity, dim=6 rank=2                           claim=0                  got=4.44e-16         OK
+  R+R^5: unit                                                    claim=0                  got=0.00e+00         OK
+  R+R^5: trace form associative                                  claim=0                  got=0.00e+00         OK
+  R+R^5: tr(e) = r                                               claim=0                  got=0.00e+00         OK
+  R+R^5: eigenvalues reproduce the element                       claim=0                  got=5.55e-17         OK
+
+============================================================================================
+1.  COROLLARY 6.7 -- zero temperature selects exposed-face barycenters
+============================================================================================
+  H_3(O): lim_{b->+inf} Gamma(bx) = E_max/m_max                  claim=0                  got=2.22e-16         OK
+  H_3(O): lim_{b->-inf} Gamma(bx) = E_min/m_min                  claim=0                  got=1.39e-16         OK
+  H_3(O): <x,p> <= lambda_max on B_J (120 samples)               claim=<=0                got=-1.00e+00        OK
+  H_3(O): <x, E_max/m_max> = lambda_max                          claim=0                  got=4.44e-15         OK
+  H_3(O): <x, E_min/m_min> = lambda_min                          claim=0                  got=3.55e-15         OK
+  H_3(O): (lam_max e - x) o (E_max/m_max) = 0                    claim=0                  got=1.42e-15         OK
+  H_3(O): E_max o (E_max/m_max) = E_max/m_max  (in V_1(E_max))   claim=0                  got=2.50e-16         OK
+  H_3(O): <y, E_max/m_max> = 0                                   claim=0                  got=3.91e-15         OK
+  H_3(O): S_J maximal at E_max/m_max on F_x^+ (120 samples)      claim=<=0                got=5.43e-07         OK
+  H_3(O): x in Re -> both limits equal e/r                       claim=0                  got=0.00e+00         OK
+  H_3(O): x in Re -> E_max = E_min = e, faces are all of B_J     claim=yes                got=yes              OK
+  Herm_3(C): lim_{b->+inf} Gamma(bx) = E_max/m_max               claim=0                  got=1.11e-16         OK
+  Herm_3(C): lim_{b->-inf} Gamma(bx) = E_min/m_min               claim=0                  got=2.64e-16         OK
+  Herm_3(C): <x,p> <= lambda_max on B_J (120 samples)            claim=<=0                got=-4.24e-01        OK
+  Herm_3(C): <x, E_max/m_max> = lambda_max                       claim=0                  got=8.88e-16         OK
+  Herm_3(C): <x, E_min/m_min> = lambda_min                       claim=0                  got=1.67e-15         OK
+  Herm_3(C): (lam_max e - x) o (E_max/m_max) = 0                 claim=0                  got=4.13e-16         OK
+  Herm_3(C): E_max o (E_max/m_max) = E_max/m_max  (in V_1(E_max)) claim=0                  got=3.33e-16         OK
+  Herm_3(C): <y, E_max/m_max> = 0                                claim=0                  got=6.52e-16         OK
+  Herm_3(C): S_J maximal at E_max/m_max on F_x^+ (120 samples)   claim=<=0                got=5.17e-07         OK
+  Herm_3(C): x in Re -> both limits equal e/r                    claim=0                  got=0.00e+00         OK
+  Herm_3(C): x in Re -> E_max = E_min = e, faces are all of B_J  claim=yes                got=yes              OK
+  Sym_3(R): lim_{b->+inf} Gamma(bx) = E_max/m_max                claim=0                  got=3.33e-16         OK
+  Sym_3(R): lim_{b->-inf} Gamma(bx) = E_min/m_min                claim=0                  got=1.11e-16         OK
+  Sym_3(R): <x,p> <= lambda_max on B_J (120 samples)             claim=<=0                got=-4.52e-01        OK
+  Sym_3(R): <x, E_max/m_max> = lambda_max                        claim=0                  got=2.39e-15         OK
+  Sym_3(R): <x, E_min/m_min> = lambda_min                        claim=0                  got=2.22e-15         OK
+  Sym_3(R): (lam_max e - x) o (E_max/m_max) = 0                  claim=0                  got=1.83e-15         OK
+  Sym_3(R): E_max o (E_max/m_max) = E_max/m_max  (in V_1(E_max)) claim=0                  got=6.38e-16         OK
+  Sym_3(R): <y, E_max/m_max> = 0                                 claim=0                  got=2.39e-15         OK
+  Sym_3(R): S_J maximal at E_max/m_max on F_x^+ (120 samples)    claim=<=0                got=3.99e-06         OK
+  Sym_3(R): x in Re -> both limits equal e/r                     claim=0                  got=0.00e+00         OK
+  Sym_3(R): x in Re -> E_max = E_min = e, faces are all of B_J   claim=yes                got=yes              OK
+  R^6: lim_{b->+inf} Gamma(bx) = E_max/m_max                     claim=0                  got=5.72e-117        OK
+  R^6: lim_{b->-inf} Gamma(bx) = E_min/m_min                     claim=0                  got=1.05e-61         OK
+  R^6: <x,p> <= lambda_max on B_J (120 samples)                  claim=<=0                got=-3.76e-01        OK
+  R^6: <x, E_max/m_max> = lambda_max                             claim=0                  got=0.00e+00         OK
+  R^6: <x, E_min/m_min> = lambda_min                             claim=0                  got=0.00e+00         OK
+  R^6: (lam_max e - x) o (E_max/m_max) = 0                       claim=0                  got=0.00e+00         OK
+  R^6: E_max o (E_max/m_max) = E_max/m_max  (in V_1(E_max))      claim=0                  got=0.00e+00         OK
+  R^6: <y, E_max/m_max> = 0                                      claim=0                  got=0.00e+00         OK
+  R^6: S_J maximal at E_max/m_max on F_x^+ (120 samples)         claim=<=0                got=0.00e+00         OK
+  R^6: x in Re -> both limits equal e/r                          claim=0                  got=0.00e+00         OK
+  R^6: x in Re -> E_max = E_min = e, faces are all of B_J        claim=yes                got=yes              OK
+  R+R^5: lim_{b->+inf} Gamma(bx) = E_max/m_max                   claim=0                  got=1.11e-16         OK
+  R+R^5: lim_{b->-inf} Gamma(bx) = E_min/m_min                   claim=0                  got=2.78e-17         OK
+  R+R^5: <x,p> <= lambda_max on B_J (120 samples)                claim=<=0                got=-1.77e-01        OK
+  R+R^5: <x, E_max/m_max> = lambda_max                           claim=0                  got=1.94e-16         OK
+  R+R^5: <x, E_min/m_min> = lambda_min                           claim=0                  got=0.00e+00         OK
+  R+R^5: (lam_max e - x) o (E_max/m_max) = 0                     claim=0                  got=1.25e-16         OK
+  R+R^5: E_max o (E_max/m_max) = E_max/m_max  (in V_1(E_max))    claim=0                  got=1.11e-16         OK
+  R+R^5: <y, E_max/m_max> = 0                                    claim=0                  got=2.50e-16         OK
+  R+R^5: S_J maximal at E_max/m_max on F_x^+ (120 samples)       claim=<=0                got=2.22e-08         OK
+  R+R^5: x in Re -> both limits equal e/r                        claim=0                  got=0.00e+00         OK
+  R+R^5: x in Re -> E_max = E_min = e, faces are all of B_J      claim=yes                got=yes              OK
+
+============================================================================================
+2.  PROPOSITION 9.5 -- radial and effect coordinates on the strict locus
+============================================================================================
+  H_3(O): sum_j E_j = e                                          claim=0                  got=2.00e-15         OK
+  H_3(O): A_j = P(S^{1/2}) E_j recovers the row                  claim=0                  got=2.66e-14         OK
+  H_3(O): every E_j lies in the OPEN cone (strict locus)         claim=>0                 got=7.260e-04        OK
+  H_3(O): dim Omega^m = dim Omega + (m-1) dim J                  claim=equal              got=108 = 108        OK
+  H_3(O): effects are scale-invariant, so (E_j) alone forgets S  claim=0                  got=7.63e-16         OK
+  Herm_3(C): sum_j E_j = e                                       claim=0                  got=1.22e-15         OK
+  Herm_3(C): A_j = P(S^{1/2}) E_j recovers the row               claim=0                  got=6.22e-15         OK
+  Herm_3(C): every E_j lies in the OPEN cone (strict locus)      claim=>0                 got=1.605e-02        OK
+  Herm_3(C): dim Omega^m = dim Omega + (m-1) dim J               claim=equal              got=36 = 36          OK
+  Herm_3(C): effects are scale-invariant, so (E_j) alone forgets S claim=0                  got=8.33e-16         OK
+  Sym_3(R): sum_j E_j = e                                        claim=0                  got=1.11e-15         OK
+  Sym_3(R): A_j = P(S^{1/2}) E_j recovers the row                claim=0                  got=6.44e-15         OK
+  Sym_3(R): every E_j lies in the OPEN cone (strict locus)       claim=>0                 got=3.202e-02        OK
+  Sym_3(R): dim Omega^m = dim Omega + (m-1) dim J                claim=equal              got=24 = 24          OK
+  Sym_3(R): effects are scale-invariant, so (E_j) alone forgets S claim=0                  got=1.33e-15         OK
+  R^6: sum_j E_j = e                                             claim=0                  got=2.22e-16         OK
+  R^6: A_j = P(S^{1/2}) E_j recovers the row                     claim=0                  got=2.22e-16         OK
+  R^6: every E_j lies in the OPEN cone (strict locus)            claim=>0                 got=9.056e-02        OK
+  R^6: dim Omega^m = dim Omega + (m-1) dim J                     claim=equal              got=24 = 24          OK
+  R^6: effects are scale-invariant, so (E_j) alone forgets S     claim=0                  got=1.11e-16         OK
+  R+R^5: sum_j E_j = e                                           claim=0                  got=3.33e-16         OK
+  R+R^5: A_j = P(S^{1/2}) E_j recovers the row                   claim=0                  got=3.11e-15         OK
+  R+R^5: every E_j lies in the OPEN cone (strict locus)          claim=>0                 got=8.329e-03        OK
+  R+R^5: dim Omega^m = dim Omega + (m-1) dim J                   claim=equal              got=24 = 24          OK
+  R+R^5: effects are scale-invariant, so (E_j) alone forgets S   claim=0                  got=2.78e-16         OK
+
+============================================================================================
+3.  PROPOSITION 9.9 -- direct-sum Jordan instrument and adjoint
+============================================================================================
+  H_3(O): Tr_oplus I_E(V) = tr_J V                               claim=0                  got=4.93e-14         OK
+  H_3(O): <I_E(V),(W_j)> = <V, I_E^*(W_j)>  (adjoint)            claim=0                  got=1.78e-15         OK
+  H_3(O): I_E^*(e,...,e) = e  (unital)                           claim=0                  got=1.02e-14         OK
+  H_3(O): T_E trace-preserving                                   claim=0                  got=4.93e-14         OK
+  H_3(O): T_E positive                                           claim=>=0                got=2.158e+00        OK
+  H_3(O): heterogeneous I_E^* output positive                    claim=>=0                got=2.379e+00        OK
+     ... while one operation P(E_1^{1/2}) is NOT unital          claim=!=0                got=7.405e-01        OK
+  Herm_3(C): Tr_oplus I_E(V) = tr_J V                            claim=0                  got=4.44e-16         OK
+  Herm_3(C): <I_E(V),(W_j)> = <V, I_E^*(W_j)>  (adjoint)         claim=0                  got=0.00e+00         OK
+  Herm_3(C): I_E^*(e,...,e) = e  (unital)                        claim=0                  got=6.66e-16         OK
+  Herm_3(C): T_E trace-preserving                                claim=0                  got=4.44e-16         OK
+  Herm_3(C): T_E positive                                        claim=>=0                got=5.668e-01        OK
+  Herm_3(C): heterogeneous I_E^* output positive                 claim=>=0                got=1.100e+00        OK
+     ... while one operation P(E_1^{1/2}) is NOT unital          claim=!=0                got=8.870e-01        OK
+  Sym_3(R): Tr_oplus I_E(V) = tr_J V                             claim=0                  got=2.78e-15         OK
+  Sym_3(R): <I_E(V),(W_j)> = <V, I_E^*(W_j)>  (adjoint)          claim=0                  got=0.00e+00         OK
+  Sym_3(R): I_E^*(e,...,e) = e  (unital)                         claim=0                  got=2.22e-15         OK
+  Sym_3(R): T_E trace-preserving                                 claim=0                  got=2.66e-15         OK
+  Sym_3(R): T_E positive                                         claim=>=0                got=7.897e-01        OK
+  Sym_3(R): heterogeneous I_E^* output positive                  claim=>=0                got=9.343e-01        OK
+     ... while one operation P(E_1^{1/2}) is NOT unital          claim=!=0                got=8.705e-01        OK
+  R^6: Tr_oplus I_E(V) = tr_J V                                  claim=0                  got=3.33e-16         OK
+  R^6: <I_E(V),(W_j)> = <V, I_E^*(W_j)>  (adjoint)               claim=0                  got=0.00e+00         OK
+  R^6: I_E^*(e,...,e) = e  (unital)                              claim=0                  got=2.22e-16         OK
+  R^6: T_E trace-preserving                                      claim=0                  got=3.33e-16         OK
+  R^6: T_E positive                                              claim=>=0                got=4.273e-01        OK
+  R^6: heterogeneous I_E^* output positive                       claim=>=0                got=7.032e-01        OK
+     ... while one operation P(E_1^{1/2}) is NOT unital          claim=!=0                got=8.669e-01        OK
+  R+R^5: Tr_oplus I_E(V) = tr_J V                                claim=0                  got=3.11e-15         OK
+  R+R^5: <I_E(V),(W_j)> = <V, I_E^*(W_j)>  (adjoint)             claim=0                  got=1.11e-16         OK
+  R+R^5: I_E^*(e,...,e) = e  (unital)                            claim=0                  got=3.77e-15         OK
+  R+R^5: T_E trace-preserving                                    claim=0                  got=2.89e-15         OK
+  R+R^5: T_E positive                                            claim=>=0                got=1.704e+00        OK
+  R+R^5: heterogeneous I_E^* output positive                     claim=>=0                got=1.300e+00        OK
+     ... while one operation P(E_1^{1/2}) is NOT unital          claim=!=0                got=6.021e-01        OK
+
+============================================================================================
+4.  THEOREM 9.15 -- exact additive moments for central-value routing
+============================================================================================
+  H_3(O): sum_j P(E_j^{1/2})(a_j e) = sum_j a_j E_j              claim=0                  got=2.15e-14         OK
+  H_3(O): O(q) = P(S^{-1/2})P(q^{1/2}) M                         claim=0                  got=2.16e-14         OK
+  H_3(O): block split preserves (K,M)                            claim=0                  got=7.11e-15         OK
+  H_3(O): output depends on the sequence only through (K,M)      claim=0                  got=5.12e-11         OK
+  H_3(O): a_j >= 0 => M in closed cone and output cone-valued    claim=>=0                got=8.593e-01        OK
+  Herm_3(C): sum_j P(E_j^{1/2})(a_j e) = sum_j a_j E_j           claim=0                  got=2.91e-16         OK
+  Herm_3(C): O(q) = P(S^{-1/2})P(q^{1/2}) M                      claim=0                  got=2.78e-16         OK
+  Herm_3(C): block split preserves (K,M)                         claim=0                  got=1.78e-15         OK
+  Herm_3(C): output depends on the sequence only through (K,M)   claim=0                  got=1.15e-14         OK
+  Herm_3(C): a_j >= 0 => M in closed cone and output cone-valued claim=>=0                got=4.729e-01        OK
+  Sym_3(R): sum_j P(E_j^{1/2})(a_j e) = sum_j a_j E_j            claim=0                  got=1.25e-16         OK
+  Sym_3(R): O(q) = P(S^{-1/2})P(q^{1/2}) M                       claim=0                  got=1.18e-16         OK
+  Sym_3(R): block split preserves (K,M)                          claim=0                  got=1.78e-15         OK
+  Sym_3(R): output depends on the sequence only through (K,M)    claim=0                  got=1.94e-16         OK
+  Sym_3(R): a_j >= 0 => M in closed cone and output cone-valued  claim=>=0                got=3.091e-01        OK
+  R^6: sum_j P(E_j^{1/2})(a_j e) = sum_j a_j E_j                 claim=0                  got=0.00e+00         OK
+  R^6: O(q) = P(S^{-1/2})P(q^{1/2}) M                            claim=0                  got=1.11e-16         OK
+  R^6: block split preserves (K,M)                               claim=0                  got=1.78e-15         OK
+  R^6: output depends on the sequence only through (K,M)         claim=0                  got=2.22e-16         OK
+  R^6: a_j >= 0 => M in closed cone and output cone-valued       claim=>=0                got=1.040e+00        OK
+  R+R^5: sum_j P(E_j^{1/2})(a_j e) = sum_j a_j E_j               claim=0                  got=2.22e-16         OK
+  R+R^5: O(q) = P(S^{-1/2})P(q^{1/2}) M                          claim=0                  got=2.78e-16         OK
+  R+R^5: block split preserves (K,M)                             claim=0                  got=1.78e-15         OK
+  R+R^5: output depends on the sequence only through (K,M)       claim=0                  got=1.49e-14         OK
+  R+R^5: a_j >= 0 => M in closed cone and output cone-valued     claim=>=0                got=3.198e-01        OK
+
+============================================================================================
+5.  COROLLARY 9.22 -- Albert rank formula 8 * #{ij : kap_i != kap_j, a_i != a_j}
+============================================================================================
+  H_3(O): kappa=(1.0, 2.0, 3.0), a=(0.5, 1.5, 2.5)  sv[2.7e-01 .. 5.1e-02] claim=8*3=24             got=24               OK
+  H_3(O): kappa=(1.0, 2.0, 3.0), a=(1.0, 1.0, 2.5)  sv[2.0e-01 .. 1.1e-11] claim=8*2=16             got=16               OK
+  H_3(O): kappa=(1.0, 1.0, 3.0), a=(0.5, 1.5, 2.5)  sv[2.7e-01 .. 6.1e-12] claim=8*2=16             got=16               OK
+  H_3(O): kappa=(1.0, 1.0, 3.0), a=(1.0, 1.0, 2.5)  sv[2.0e-01 .. 1.6e-11] claim=8*2=16             got=16               OK
+  H_3(O): kappa=(2.0, 2.0, 2.0), a=(0.5, 1.5, 2.5)  sv[7.8e-11 .. 2.4e-11] claim=8*0=0              got=0                OK
+  H_3(O): kappa=(1.0, 2.0, 3.0), a=(2.0, 2.0, 2.0)  sv[2.3e-11 .. 2.6e-12] claim=8*0=0              got=0                OK
+  H_3(O): effect frame rank, kappa=(1.0, 2.0, 3.0)  sv[1.9e-01 .. 7.1e-02] claim=24                 got=24               OK
+  H_3(O): effect frame rank, kappa=(1.0, 1.0, 3.0)  sv[1.9e-01 .. 1.8e-11] claim=16                 got=16               OK
+  H_3(O): effect frame rank, kappa=(2.0, 2.0, 2.0)  sv[2.7e-11 .. 1.1e-11] claim=0                  got=0                OK
+
+============================================================================================
+6.  PROPOSITION A.1 -- canonical positive encoding of signed values
+============================================================================================
+  H_3(O): V^+ in closed cone                                     claim=>=0                got=0.000e+00        OK
+  H_3(O): V^- in closed cone                                     claim=>=0                got=-1.359e-15       OK
+  H_3(O): V = V^+ - V^-                                          claim=0                  got=2.22e-16         OK
+  H_3(O): V^+ o V^- = 0                                          claim=0                  got=1.04e-15         OK
+  H_3(O): O_+ - O_- = sum_j P(E_j^{1/2}) V_j                     claim=0                  got=3.61e-16         OK
+  H_3(O): both doubled outputs positive                          claim=>=0                got=4.416e-01        OK
+  Herm_3(C): V^+ in closed cone                                  claim=>=0                got=8.744e-17        OK
+  Herm_3(C): V^- in closed cone                                  claim=>=0                got=-6.952e-16       OK
+  Herm_3(C): V = V^+ - V^-                                       claim=0                  got=2.22e-16         OK
+  Herm_3(C): V^+ o V^- = 0                                       claim=0                  got=7.16e-16         OK
+  Herm_3(C): O_+ - O_- = sum_j P(E_j^{1/2}) V_j                  claim=0                  got=3.33e-16         OK
+  Herm_3(C): both doubled outputs positive                       claim=>=0                got=1.375e-01        OK
+  Sym_3(R): V^+ in closed cone                                   claim=>=0                got=3.588e-16        OK
+  Sym_3(R): V^- in closed cone                                   claim=>=0                got=-1.210e-15       OK
+  Sym_3(R): V = V^+ - V^-                                        claim=0                  got=6.94e-18         OK
+  Sym_3(R): V^+ o V^- = 0                                        claim=0                  got=1.08e-16         OK
+  Sym_3(R): O_+ - O_- = sum_j P(E_j^{1/2}) V_j                   claim=0                  got=2.22e-16         OK
+  Sym_3(R): both doubled outputs positive                        claim=>=0                got=1.092e-01        OK
+  R^6: V^+ in closed cone                                        claim=>=0                got=0.000e+00        OK
+  R^6: V^- in closed cone                                        claim=>=0                got=0.000e+00        OK
+  R^6: V = V^+ - V^-                                             claim=0                  got=0.00e+00         OK
+  R^6: V^+ o V^- = 0                                             claim=0                  got=0.00e+00         OK
+  R^6: O_+ - O_- = sum_j P(E_j^{1/2}) V_j                        claim=0                  got=5.55e-17         OK
+  R^6: both doubled outputs positive                             claim=>=0                got=5.043e-03        OK
+  R+R^5: V^+ in closed cone                                      claim=>=0                got=-1.554e-15       OK
+  R+R^5: V^- in closed cone                                      claim=>=0                got=-9.714e-17       OK
+  R+R^5: V = V^+ - V^-                                           claim=0                  got=5.55e-17         OK
+  R+R^5: V^+ o V^- = 0                                           claim=0                  got=2.78e-16         OK
+  R+R^5: O_+ - O_- = sum_j P(E_j^{1/2}) V_j                      claim=0                  got=2.22e-16         OK
+  R+R^5: both doubled outputs positive                           claim=>=0                got=7.335e-01        OK
+
+============================================================================================
+7.  PROPOSITION B.1 -- classical readout as a tensor contraction
+============================================================================================
+  H_3(O): xi = P(q^{1/2})P(S^{-1/2}) rho  (self-adjointness)     claim=0                  got=3.51e-17         OK
+  H_3(O): readout = contraction of M against xi                  claim=0                  got=5.55e-16         OK
+  Herm_3(C): xi = P(q^{1/2})P(S^{-1/2}) rho  (self-adjointness)  claim=0                  got=8.67e-17         OK
+  Herm_3(C): readout = contraction of M against xi               claim=0                  got=4.44e-16         OK
+  Sym_3(R): xi = P(q^{1/2})P(S^{-1/2}) rho  (self-adjointness)   claim=0                  got=1.39e-17         OK
+  Sym_3(R): readout = contraction of M against xi                claim=0                  got=1.11e-16         OK
+  R^6: xi = P(q^{1/2})P(S^{-1/2}) rho  (self-adjointness)        claim=0                  got=1.73e-18         OK
+  R^6: readout = contraction of M against xi                     claim=0                  got=0.00e+00         OK
+  R+R^5: xi = P(q^{1/2})P(S^{-1/2}) rho  (self-adjointness)      claim=0                  got=1.91e-17         OK
+  R+R^5: readout = contraction of M against xi                   claim=0                  got=3.33e-16         OK
+
+============================================================================================
+SUMMARY
+============================================================================================
+  all checks passed
+
+============================================================================================
+8.  COROLLARY 7.13 -- sourced Gibbs Monge-Ampere equation on J_0
+============================================================================================
+  H_3(O): x lies on J_0                                          claim=0                  got=0.00e+00         OK
+  H_3(O): det_(J0) D^2 phi = e^-phi * s_J   (rel. err.)          claim=<1e-4              got=4.06e-05         OK
+  H_3(O): source s_J == 1 iff carrier is R^r                     claim=False              got=False            OK
+  H_3(O): 0 < s_J <= 2^-(n-r)                                    claim=True               got=2.5140e-26 <= 5.9605e-08 OK
+  H_3(O): s_J at the barycenter = r^-(n-r)                       claim=0                  got=5.65e-27         OK
+  Herm_3(C): x lies on J_0                                       claim=0                  got=1.11e-16         OK
+  Herm_3(C): det_(J0) D^2 phi = e^-phi * s_J   (rel. err.)       claim=<1e-4              got=8.88e-07         OK
+  Herm_3(C): source s_J == 1 iff carrier is R^r                  claim=False              got=False            OK
+  Herm_3(C): 0 < s_J <= 2^-(n-r)                                 claim=True               got=8.8800e-05 <= 1.5625e-02 OK
+  Herm_3(C): s_J at the barycenter = r^-(n-r)                    claim=0                  got=0.00e+00         OK
+  Sym_3(R): x lies on J_0                                        claim=0                  got=1.11e-16         OK
+  Sym_3(R): det_(J0) D^2 phi = e^-phi * s_J   (rel. err.)        claim=<1e-4              got=2.00e-07         OK
+  Sym_3(R): source s_J == 1 iff carrier is R^r                   claim=False              got=False            OK
+  Sym_3(R): 0 < s_J <= 2^-(n-r)                                  claim=True               got=3.1431e-02 <= 1.2500e-01 OK
+  Sym_3(R): s_J at the barycenter = r^-(n-r)                     claim=0                  got=0.00e+00         OK
+  R^6: x lies on J_0                                             claim=0                  got=2.78e-17         OK
+  R^6: det_(J0) D^2 phi = e^-phi * s_J   (rel. err.)             claim=<1e-4              got=1.14e-07         OK
+  R^6: source s_J == 1 iff carrier is R^r                        claim=True               got=True             OK
+  R^6: 0 < s_J <= 2^-(n-r)                                       claim=True               got=1.0000e+00 <= 1.0000e+00 OK
+  R^6: s_J at the barycenter = r^-(n-r)                          claim=0                  got=0.00e+00         OK
+  R+R^5: x lies on J_0                                           claim=0                  got=0.00e+00         OK
+  R+R^5: det_(J0) D^2 phi = e^-phi * s_J   (rel. err.)           claim=<1e-4              got=3.30e-07         OK
+  R+R^5: source s_J == 1 iff carrier is R^r                      claim=False              got=False            OK
+  R+R^5: 0 < s_J <= 2^-(n-r)                                     claim=True               got=6.7397e-03 <= 6.2500e-02 OK
+  R+R^5: s_J at the barycenter = r^-(n-r)                        claim=0                  got=0.00e+00         OK
+
+============================================================================================
+9.  COROLLARY 7.15 -- centered softmax image is the Ehrhart extremal simplex
+============================================================================================
+  r=2: vol(K_r)/covol(A_(r-1)) = (m+1)^m/m!  [2]                 claim=2                  got=2                OK
+  r=2: covol(A_(r-1)) = sqrt(r)                                  claim=0                  got=0.00e+00         OK
+  r=2: vol(K_r)/covol = r^(r-1)/(r-1)!                           claim=0                  got=0.00e+00         OK
+  r=3: vol(K_r)/covol(A_(r-1)) = (m+1)^m/m!  [9/2]               claim=9/2                got=9/2              OK
+  r=3: covol(A_(r-1)) = sqrt(r)                                  claim=0                  got=0.00e+00         OK
+  r=3: vol(K_r)/covol = r^(r-1)/(r-1)!                           claim=0                  got=0.00e+00         OK
+  r=4: vol(K_r)/covol(A_(r-1)) = (m+1)^m/m!  [32/3]              claim=32/3               got=32/3             OK
+  r=4: covol(A_(r-1)) = sqrt(r)                                  claim=0                  got=0.00e+00         OK
+  r=4: vol(K_r)/covol = r^(r-1)/(r-1)!                           claim=0                  got=0.00e+00         OK
+  r=5: vol(K_r)/covol(A_(r-1)) = (m+1)^m/m!  [625/24]            claim=625/24             got=625/24           OK
+  r=5: covol(A_(r-1)) = sqrt(r)                                  claim=0                  got=4.44e-16         OK
+  r=5: vol(K_r)/covol = r^(r-1)/(r-1)!                           claim=0                  got=3.55e-15         OK
+  r=6: vol(K_r)/covol(A_(r-1)) = (m+1)^m/m!  [324/5]             claim=324/5              got=324/5            OK
+  r=6: covol(A_(r-1)) = sqrt(r)                                  claim=0                  got=0.00e+00         OK
+  r=6: vol(K_r)/covol = r^(r-1)/(r-1)!                           claim=0                  got=1.42e-14         OK
+  r=7: vol(K_r)/covol(A_(r-1)) = (m+1)^m/m!  [117649/720]        claim=117649/720         got=117649/720       OK
+  r=7: covol(A_(r-1)) = sqrt(r)                                  claim=0                  got=4.44e-16         OK
+  r=7: vol(K_r)/covol = r^(r-1)/(r-1)!                           claim=0                  got=0.00e+00         OK
+  r=8: vol(K_r)/covol(A_(r-1)) = (m+1)^m/m!  [131072/315]        claim=131072/315         got=131072/315       OK
+  r=8: covol(A_(r-1)) = sqrt(r)                                  claim=0                  got=4.44e-16         OK
+  r=8: vol(K_r)/covol = r^(r-1)/(r-1)!                           claim=0                  got=5.68e-14         OK
+  r=2: interior lattice points of K_r                            claim={0}                got=[(np.int64(0), np.int64(0))] OK
+  r=3: interior lattice points of K_r                            claim={0}                got=[(np.int64(0), np.int64(0), np.int64(0))] OK
+  r=4: interior lattice points of K_r                            claim={0}                got=[(np.int64(0), np.int64(0), np.int64(0), np.int64(0))] OK
+  r=5: interior lattice points of K_r                            claim={0}                got=[(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0))] OK
+  r=6: interior lattice points of K_r                            claim={0}                got=[(np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0))] OK
+  R^4: r*softmax(x) - e lies in the interior of K_r (50 samples) claim=yes                got=yes              OK
+  R^4: grad_(J0) phi = r*softmax - e                             claim=0                  got=4.96e-10         OK
+
+============================================================================================
+10. THEOREM 9.24 -- positive kernels from transported Peirce projections
+============================================================================================
+  H_3(O): Pi_23 idempotent                                       claim=0                  got=0.00e+00         OK
+  H_3(O): Pi_23 self-adjoint                                     claim=0                  got=0.00e+00         OK
+  H_3(O): tr Pi_23 = 8                                           claim=0                  got=0.00e+00         OK
+  H_3(O): Pi_23 = id on J_23                                     claim=0                  got=0.00e+00         OK
+  H_3(O): Pi_13 idempotent                                       claim=0                  got=0.00e+00         OK
+  H_3(O): Pi_13 self-adjoint                                     claim=0                  got=0.00e+00         OK
+  H_3(O): tr Pi_13 = 8                                           claim=0                  got=0.00e+00         OK
+  H_3(O): Pi_13 = id on J_13                                     claim=0                  got=0.00e+00         OK
+  H_3(O): Pi_12 idempotent                                       claim=0                  got=0.00e+00         OK
+  H_3(O): Pi_12 self-adjoint                                     claim=0                  got=0.00e+00         OK
+  H_3(O): tr Pi_12 = 8                                           claim=0                  got=0.00e+00         OK
+  H_3(O): Pi_12 = id on J_12                                     claim=0                  got=0.00e+00         OK
+  H_3(O): Pi_Frame idempotent                                    claim=0                  got=0.00e+00         OK
+  H_3(O): tr Pi_Frame = dim J - r = 24                           claim=0                  got=0.00e+00         OK
+  H_3(O): U(e,K) = identity                                      claim=0                  got=6.66e-16         OK
+  H_3(O): U(q,K) orthogonal in the trace metric                  claim=0                  got=1.44e-15         OK
+  H_3(O): Pi_23 Gram matrix PSD                                  claim=>=0                got=9.86e-04         OK
+  H_3(O): Pi_23 K(q,q) = 8                                       claim=0                  got=1.95e-14         OK
+  H_3(O): 0 <= Pi_23 K(q,q') <= 8                                claim=yes                got=[7.988,8.000]    OK
+  H_3(O): Pi_23 K(q,q') = 8 only on the diagonal                 claim=yes                got=yes              OK
+  H_3(O): Pi_13 Gram matrix PSD                                  claim=>=0                got=1.97e-03         OK
+  H_3(O): Pi_13 K(q,q) = 8                                       claim=0                  got=4.88e-14         OK
+  H_3(O): 0 <= Pi_13 K(q,q') <= 8                                claim=yes                got=[7.975,8.000]    OK
+  H_3(O): Pi_13 K(q,q') = 8 only on the diagonal                 claim=yes                got=yes              OK
+  H_3(O): Pi_12 Gram matrix PSD                                  claim=>=0                got=1.97e-03         OK
+  H_3(O): Pi_12 K(q,q) = 8                                       claim=0                  got=3.02e-14         OK
+  H_3(O): 0 <= Pi_12 K(q,q') <= 8                                claim=yes                got=[7.975,8.000]    OK
+  H_3(O): Pi_12 K(q,q') = 8 only on the diagonal                 claim=yes                got=yes              OK
+  H_3(O): Pi_Frame Gram matrix PSD                               claim=>=0                got=9.86e-04         OK
+  H_3(O): Pi_Frame K(q,q) = 24                                   claim=0                  got=6.75e-14         OK
+  H_3(O): 0 <= Pi_Frame K(q,q') <= 24                            claim=yes                got=[23.988,24.000]  OK
+  H_3(O): Pi_Frame K(q,q') = 24 only on the diagonal             claim=yes                got=yes              OK
+  H_3(O): Pi_23 second variation, h in J_12 (live)               claim=0.0589             got=0.0589           OK
+  H_3(O): Pi_23 second variation, h in J_23 (live)               claim=0.0102             got=0.0102           OK
+  H_3(O): Pi_Frame second variation, h in J_12 (live)            claim=0.0294             got=0.0294           OK
+  H_3(O): Pi_Frame second variation, h in J_23 (live)            claim=0.0102             got=0.0102           OK
+  H_3(O): Pi_Frame kernel constant along h in J_12 (in ker A_K)  claim=True               got=True             OK
+  H_3(O): Pi_Frame kernel constant along h in J_23 (not in ker)  claim=False              got=False            OK
+
+  H_3(O): [A_K(h),Pi_Frame]=0 iff A_K(h)=0, simple spectrum      claim=yes                got=0 vs 0 of 24     OK
+  H_3(O): block projector is strictly more degenerate, simple spectrum claim=True               got=0 >= 0           OK
+  H_3(O): corank of -D^2 K_Frame on T_c Frm, simple spectrum     claim=0                  got=0                OK
+  H_3(O): -D^2 K_Frame negative definite on the whole frame tangent claim=>0                 got=1.021e-02        OK
+  H_3(O): [A_K(h),Pi_Frame]=0 iff A_K(h)=0, kappa_1 = kappa_2    claim=yes                got=8 vs 8 of 24     OK
+  H_3(O): block projector is strictly more degenerate, kappa_1 = kappa_2 claim=True               got=8 >= 8           OK
+  H_3(O): corank of -D^2 K_Frame on T_c Frm, kappa_1 = kappa_2   claim=8                  got=8                OK
+
+============================================================================================
+11. PROPOSITION 9.25 -- cross-channel Gram kernel
+============================================================================================
+  H_3(O): K(q,q) = 8 I_3                                         claim=0                  got=4.71e-14         OK
+  H_3(O): K(q,q) = 8 I_3                                         claim=0                  got=1.42e-14         OK
+  H_3(O): K(q,q) = 8 I_3                                         claim=0                  got=3.20e-14         OK
+  H_3(O): operator-valued kernel PSD (5 queries x 3 channels)    claim=>=0                got=-1.26e-15        OK
+  H_3(O): diagonal entries are the block kernels                 claim=yes                got=yes              OK
+  H_3(O): sum of ALL entries is the total frame kernel           claim=yes                got=yes              OK
+  H_3(O): trace of K is the SUM of block kernels, not the total kernel claim=different          got=tr=23.9969 sum=23.9994 OK
+  H_3(O): channel relabelling acts by a permutation matrix       claim=yes                got=yes              OK
+
+============================================================================================
+SUMMARY (extended)
+============================================================================================
+  all checks passed

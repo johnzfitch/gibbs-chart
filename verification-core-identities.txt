@@ -1,0 +1,407 @@
+
+============================================================================================
+0.  Carriers built from scratch  --  sanity checks
+============================================================================================
+  H_3(O): dim=27 rank=3  Jordan id / unit / assoc trace    claim=0                        got=9.0e-14 2.0e-15 3.6e-15  OK
+  H_3(O): trace form symmetric, positive definite          claim=>0                       got=0.0e+00 / 1.0000         OK
+  H_3(O): tr(e) = r                                        claim=3                        got=3.0000000000             OK
+  Herm_3(C): dim=9 rank=3  Jordan id / unit / assoc trace  claim=0                        got=8.5e-15 6.0e-16 4.4e-16  OK
+  Herm_3(C): trace form symmetric, positive definite       claim=>0                       got=0.0e+00 / 1.0000         OK
+  Herm_3(C): tr(e) = r                                     claim=3                        got=3.0000000000             OK
+  Sym_3(R): dim=6 rank=3  Jordan id / unit / assoc trace   claim=0                        got=2.0e-15 2.5e-16 1.8e-15  OK
+  Sym_3(R): trace form symmetric, positive definite        claim=>0                       got=0.0e+00 / 1.0000         OK
+  Sym_3(R): tr(e) = r                                      claim=3                        got=3.0000000000             OK
+  R^6: dim=6 rank=6  Jordan id / unit / assoc trace        claim=0                        got=5.0e-16 0.0e+00 0.0e+00  OK
+  R^6: trace form symmetric, positive definite             claim=>0                       got=0.0e+00 / 1.0000         OK
+  R^6: tr(e) = r                                           claim=6                        got=6.0000000000             OK
+  R+R^5: dim=6 rank=2  Jordan id / unit / assoc trace      claim=0                        got=1.4e-15 8.1e-16 2.2e-16  OK
+  R+R^5: trace form symmetric, positive definite           claim=>0                       got=0.0e+00 / 2.0000         OK
+  R+R^5: tr(e) = r                                         claim=2                        got=2.0000000000             OK
+  H_3(O): standard Jordan frame, orthonormal for T         claim=yes                      got=yes                      OK
+  Herm_3(C): standard Jordan frame, orthonormal for T      claim=yes                      got=yes                      OK
+  Sym_3(R): standard Jordan frame, orthonormal for T       claim=yes                      got=yes                      OK
+  R^6: standard Jordan frame, orthonormal for T            claim=yes                      got=yes                      OK
+  R+R^5: standard Jordan frame, orthonormal for T          claim=yes                      got=yes                      OK
+
+============================================================================================
+1.  Section 8  --  N > 0 does not characterize the cone
+============================================================================================
+  Sym_2(R): N(-I) = det(-I)                                claim=1.0                      got=1.0000000000             OK
+  Sym_2(R): min eigenvalue of -I (in the cone iff > 0)     claim=-1 (<0)                  got=-1.0000000000            OK
+  -> N(x) > 0 does NOT imply x in Omega_J.  The manuscript's
+     'N(x)>0 exactly on Omega_J' is FALSE, as review 1 states.
+  straight segment -I -> I meets {N = 0}                   claim=yes                      got=yes                      OK
+
+============================================================================================
+2.  Lemma 6.1, Remark 6.1  --  cone orthogonality, proof steps
+============================================================================================
+  <f, b> = 0 for b = y^2 with y in V_0(f)                  claim=0                        got=0.00e+00                 OK
+    and then f o b = 0                                     claim=0                        got=0.00e+00                 OK
+  P(f) b = 0 for b in V_{1/2}(f)                           claim=0                        got=0.00e+00                 OK
+    but f o b = (1/2) b != 0                               claim=nonzero                  got=2.376405                 OK
+  -> confirms review 1: 'P(f)b = 0 whence f o b = 0' is not valid for
+     arbitrary b; positivity of b is what the replacement proof uses.
+  spec(L_f) subset {0, 1/2, 1}                             claim=[0,0.5,1]                got=[0.  0.5 1. ]            OK
+  <L_f y, y> = <f, y o y>  (trace-form associativity)      claim=0                        got=0.00e+00                 OK
+
+============================================================================================
+3.  Theorem 6.4, step 4  --  every column of a doubly stochastic M gives wtilde_j > 0
+============================================================================================
+  min_j sum_i M_ij w_i > 0 over 4000 random (M, w)         claim=0 violations             got=0                        OK
+  -> since each column of M sums to 1, some M_ij > 0, and every w_i > 0.
+
+============================================================================================
+4.  Table 1 conventions  --  the quaternionic rank-two exception
+============================================================================================
+  dim Herm_2(H)                                            claim=6                        got=6                        OK
+  rank Herm_2(H)                                           claim=2                        got=2                        OK
+  dim Der(Herm_2(H)) = dim so(5) = dim sp(2)               claim=10                       got=10                       OK
+  X -> tr(X)e - X is a Jordan automorphism of Herm_2(H)    claim=0                        got=7.38e-17                 OK
+    it fixes e                                             claim=0                        got=0.00e+00                 OK
+    det of that automorphism on J (=-1 => outside the identity component) claim=-1.0                     got=-1.0000000000            OK
+  -> Aut(Herm_2(H)) has (at least) two components; PSp(2) = SO(5) is the
+     identity component only.  Review 1's table correction stands.
+  same map at rank 3 is NOT an automorphism                claim=nonzero                  got=2.3106                   OK
+
+============================================================================================
+5.  Table 1  --  dim Aut of a spin factor grows without bound
+============================================================================================
+  dim Der(R+R^5) = dim so(5) = 10                          claim=10                       got=10                       OK
+  dim Der(R+R^9) = dim so(9) = 36                          claim=36                       got=36                       OK
+  dim Der(R+R^14) = dim so(14) = 91                        claim=91                       got=91                       OK
+  dim Aut(R + R^26) = dim so(26)                           claim=325                      got=325                      OK
+  dim F_4                                                  claim=52                       got=52                       OK
+  -> 325 > 52 in the same ambient dimension 27.  'largest automorphism
+     group in the classification' is FALSE, as review 1 states.
+
+============================================================================================
+6.  Proposition 9.21, Corollary 9.22  --  second derivative vs Taylor coefficient
+============================================================================================
+  d^2/dt^2 <p,q(t)>|_0 = -(mu_i-mu_j)^2 ||z||^2            claim=-0.7728539073            got=-0.7728538920            OK
+  Taylor coefficient of t^2  =  (1/2) d^2/dt^2             claim=-0.38642695              got=-0.38642695              OK
+  -> the corollary's 'leading coefficient (mu_i-mu_j)^2||z||^2' is the
+     magnitude of the SECOND DERIVATIVE, not the Taylor coefficient.
+  spin factor: lim_{rho->0} tanh(rho)/rho                  claim=1.0                      got=1.0000000000             OK
+
+============================================================================================
+7.  Corollary 7.12  --  det(DGamma|_{J_0}) = r prod w_i prod L(w_i,w_j)^{d_ij}
+============================================================================================
+  pdet(diag(w) - w w^T) = r prod w_i   (r=2)               claim=0.375362454018           got=0.375362454018           OK
+  pdet(diag(w) - w w^T) = r prod w_i   (r=3)               claim=0.094547833562           got=0.094547833562           OK
+  pdet(diag(w) - w w^T) = r prod w_i   (r=4)               claim=0.009121061103           got=0.009121061103           OK
+  pdet(diag(w) - w w^T) = r prod w_i   (r=5)               claim=0.000476205633           got=0.000476205633           OK
+  pdet(diag(w) - w w^T) = r prod w_i   (r=6)               claim=0.000086544697           got=0.000086544697           OK
+  H_3(O): det(DGamma|J_0)                                  claim=4.8199979585e-18         got=4.8199979596e-18         OK
+  Herm_3(C): det(DGamma|J_0)                               claim=2.3139537904e-05         got=2.3139537902e-05         OK
+  Sym_3(R): det(DGamma|J_0)                                claim=7.3774075772e-04         got=7.3774075660e-04         OK
+  R^6: det(DGamma|J_0)                                     claim=6.8065743163e-07         got=6.8065743175e-07         OK
+  R+R^5: det(DGamma|J_0)                                   claim=4.9068119675e-03         got=4.9068119677e-03         OK
+  H_3(O): r Z^{-n} e^{tr x} prod ((e^li-e^lj)/(li-lj))^{d} claim=2.5322646729e-15         got=2.5322646729e-15         OK
+  H_3(O): r N(Gamma(x)) prod L(w_i,w_j)^d                  claim=2.5322646729e-15         got=2.5322646729e-15         OK
+  det Hess(eta) at p = 1 / det Hess(Psi) at x              claim=3.9490342802e+14         got=3.9490342802e+14         OK
+
+============================================================================================
+8.  Proposition 9.21  --  second variation over the whole frame tangent at once
+============================================================================================
+  D_z p = sum_{i<j} (mu_i - mu_j) z_ij                     claim=0                        got=9.74e-17                 OK
+  d^2/dt^2 <p, e^{tD_z} p>|_0 = - sum (mu_i-mu_j)^2 ||z_ij||^2 claim=-2.1502573676            got=-2.1502572833            OK
+    = -||D_z p||^2                                         claim=-2.1502573676            got=-2.1502573676            OK
+  first derivative vanishes (f even)                       claim=0                        got=0.00e+00                 OK
+  q(t), e-q(t) stay in the closed cone for |t| <= 40       claim=>= 0                     got=0.150000                 OK
+
+============================================================================================
+9.  Theorem 9.2  --  U(q,K) = P(S^{-1/2}) P(q^{1/2}) P(K^{1/2}) lies in Aut(J)
+============================================================================================
+  H_3(O): U is a Jordan automorphism / fixes e / orthogonal claim=0                        got=8.5e-12 1.7e-12 1.6e-11  OK
+  H_3(O): E_j = U(q,K) Ehat_j  for every j                 claim=0                        got=3.40e-13                 OK
+  H_3(O): sum Ehat_j = e ; sum E_j = e                     claim=0                        got=3.0e-15 3.0e-13          OK
+  H_3(O): spectra of E_j and Ehat_j agree                  claim=0                        got=8.1e-14                  OK
+  Herm_3(C): U is a Jordan automorphism / fixes e / orthogonal claim=0                        got=3.4e-14 1.2e-14 1.1e-14  OK
+  Herm_3(C): E_j = U(q,K) Ehat_j  for every j              claim=0                        got=9.25e-16                 OK
+  Herm_3(C): sum Ehat_j = e ; sum E_j = e                  claim=0                        got=1.4e-15 1.0e-14          OK
+  Herm_3(C): spectra of E_j and Ehat_j agree               claim=0                        got=4.1e-15                  OK
+  Sym_3(R): U is a Jordan automorphism / fixes e / orthogonal claim=0                        got=1.2e-14 1.3e-14 6.7e-15  OK
+  Sym_3(R): E_j = U(q,K) Ehat_j  for every j               claim=0                        got=4.52e-16                 OK
+  Sym_3(R): sum Ehat_j = e ; sum E_j = e                   claim=0                        got=6.7e-16 7.2e-15          OK
+  Sym_3(R): spectra of E_j and Ehat_j agree                claim=0                        got=5.2e-15                  OK
+  R+R^5: U is a Jordan automorphism / fixes e / orthogonal claim=0                        got=3.8e-14 9.0e-15 3.5e-14  OK
+  R+R^5: E_j = U(q,K) Ehat_j  for every j                  claim=0                        got=5.27e-15                 OK
+  R+R^5: sum Ehat_j = e ; sum E_j = e                      claim=0                        got=5.5e-16 2.6e-14          OK
+  R+R^5: spectra of E_j and Ehat_j agree                   claim=0                        got=1.3e-14                  OK
+  U(gq, gK) = g U(q,K) g^{-1}                              claim=0                        got=1.25e-10                 OK
+  cocycle: kappa(g1 g2, x) = kappa(g1, g2 x) kappa(g2, x)  [relative] claim=0                        got=1.20e-10                 OK
+  kappa(g,x) fixes e (lies in Aut(J))                      claim=0                        got=5.53e-12                 OK
+  U(q,K) = kappa(P(q^{1/2}), K)                            claim=0                        got=0.00e+00                 OK
+
+============================================================================================
+10. Proposition 9.3(a)  --  U = id on the split carrier and on any frame-sharing pair
+============================================================================================
+  R^6: U(q,K) = id for random q, K                         claim=0                        got=6.24e-14                 OK
+  H_3(O): q, K diagonal in a common frame => U = id        claim=0                        got=1.07e-14                 OK
+  H_3(O): generic q against the same K => U != id          claim=nonzero                  got=1.1785                   OK
+  Herm_3(C): q, K diagonal in a common frame => U = id     claim=0                        got=2.34e-15                 OK
+  Herm_3(C): generic q against the same K => U != id       claim=nonzero                  got=0.2778                   OK
+  Sym_3(R): q, K diagonal in a common frame => U = id      claim=0                        got=1.70e-15                 OK
+  Sym_3(R): generic q against the same K => U != id        claim=nonzero                  got=0.1926                   OK
+  Herm_3(C): ||U - id|| and ||[L_q, L_K]|| both nonzero together claim=both>0                   got=1.1439 / 9.5740          OK
+
+============================================================================================
+11. Proposition 9.3(b)  --  Herm_3(C): U(q,K) X = u X u^*  with u the polar unitary
+============================================================================================
+  Herm_3(C) coordinate map is an isomorphism onto 3x3 Hermitian claim=0                        got=0.00e+00                 OK
+  u u^* = I                                                claim=0                        got=1.77e-14                 OK
+  U(q,K)X = u X u^*                                        claim=0                        got=6.72e-14                 OK
+  u is the unitary polar factor of q^{1/2} K^{1/2}         claim=0                        got=1.68e-14                 OK
+
+============================================================================================
+12. Proposition 9.9  --  O = sum_j P(E_j^{1/2}) V_j : positive, unital, trace preserving
+============================================================================================
+  H_3(O): sum E_j = e                                      claim=0                        got=4.35e-15                 OK
+  H_3(O): O in the closed cone (min eigenvalue)            claim=>= 0                     got=2.090901                 OK
+  H_3(O): T_E(e) = e (unital)                              claim=0                        got=6.23e-15                 OK
+  H_3(O): tr T_E(V) = tr V (trace preserving)              claim=10.6327771854            got=10.6327771854            OK
+  H_3(O): O(gA, gV) = g O(A, V)                            claim=0                        got=5.33e-14                 OK
+  Herm_3(C): sum E_j = e                                   claim=0                        got=6.10e-16                 OK
+  Herm_3(C): O in the closed cone (min eigenvalue)         claim=>= 0                     got=0.850170                 OK
+  Herm_3(C): T_E(e) = e (unital)                           claim=0                        got=1.54e-15                 OK
+  Herm_3(C): tr T_E(V) = tr V (trace preserving)           claim=6.2553146799             got=6.2553146799             OK
+  R^6: sum E_j = e                                         claim=0                        got=5.75e-15                 OK
+  R^6: O in the closed cone (min eigenvalue)               claim=>= 0                     got=1.021113                 OK
+  R^6: T_E(e) = e (unital)                                 claim=0                        got=5.00e-15                 OK
+  R^6: tr T_E(V) = tr V (trace preserving)                 claim=5.5615939751             got=5.5615939751             OK
+  R+R^5: sum E_j = e                                       claim=0                        got=2.52e-16                 OK
+  R+R^5: O in the closed cone (min eigenvalue)             claim=>= 0                     got=0.726227                 OK
+  R+R^5: T_E(e) = e (unital)                               claim=0                        got=1.58e-15                 OK
+  R+R^5: tr T_E(V) = tr V (trace preserving)               claim=1.3281746098             got=1.3281746098             OK
+  R^6: P(E^{1/2}) V = E o V (ordinary weighted sum)        claim=0                        got=1.25e-15                 OK
+
+============================================================================================
+13. Proposition 9.13(a), Corollary 9.14  --  aligned keys k_i = kappa_i c_i ; O(q) = U(q,K) v
+============================================================================================
+  Ehat_i = P(K^{-1/2})(kappa_i c_i) = c_i                  claim=0                        got=2.89e-15                 OK
+  E_i(q) is idempotent, so E_i^{1/2} = E_i                 claim=0                        got=5.15e-12                 OK
+  O(q) = sum_i P(E_i^{1/2})(a_i e) = U(q,K) v              claim=0                        got=6.21e-09                 OK
+  O(q) is noncentral (not a multiple of e)                 claim=nonzero                  got=1.061446                 OK
+
+  full-frame differential of the transporter
+  d/dt U(exp(th), K)|_0 = sum 4[L_{z_ij}, L_{c_i}]         claim=0                        got=5.29e-06                 OK
+    z_12 coefficient  = (1/2)tanh((log ki - log kj)/4)     claim=0.091168856618           got=0.091168856618           OK
+    z_13 coefficient  = (1/2)tanh((log ki - log kj)/4)     claim=0.205701944914           got=0.205701944914           OK
+    z_23 coefficient  = (1/2)tanh((log ki - log kj)/4)     claim=0.123821488470           got=0.123821488470           OK
+  dO/dt|_0 = sum_{i<j} (a_i - a_j) z_ij                    claim=0                        got=1.38e-06                 OK
+  rank of h -> dO(0) on the 24-dim frame tangent           claim=24                       got=24                       OK
+  -> the endogenous carrier-valued output moves at FIRST order in every
+     one of the 24 Albert frame directions.
+
+============================================================================================
+14. Theorem 7.10  --  DGamma via coarse spectral projections
+============================================================================================
+  p = sum_a w_a E_a  equals Gamma(x)                       claim=0                        got=4.65e-16                 OK
+  dim V_1(E_1) = 2 + dim J_12 (a rank-2 subalgebra)        claim=10                       got=10                       OK
+    coarse Peirce dims sum to dim J                        claim=27                       got=27                       OK
+  dim J_12 = V_{1/2}(E_1) cap V_{1/2}(E_2)                 claim=16                       got=16                       OK
+  dim V_1(E_2)                                             claim=1                        got=1                        OK
+  DGamma[h] = sum w_a h_aa + sum L(w_a,w_b) h_ab - p sum w_a tr(h_aa) claim=0                        got=8.20e-11                 OK
+  -> the coarse formula is exact at a DEGENERATE spectrum, where the
+     primitive-frame formula needs the continuity argument.
+  simple spectrum: coarse formula = primitive-frame formula claim=0                        got=1.18e-10                 OK
+
+============================================================================================
+15. Proposition 7.7, Example 7.1  --  orbits of Aut(J) for J = (+)_a K_a^{(+)m_a}
+============================================================================================
+  dim (Sym_2 + Sym_2 + R)                                  claim=7                        got=7                        OK
+  rank                                                     claim=5                        got=5                        OK
+  dim Der = dim(so(2)) + dim(so(2)) + 0                    claim=2                        got=2                        OK
+  (the wreath S_2 that swaps the two Sym_2 summands is disconnected,
+   so it contributes 0 to the derivation dimension - as expected.)
+  global spectra of x and y agree                          claim=[0. 0. 0. 1. 2.]         got=[0. 0. 0. 1. 2.]         OK
+  component-spectrum multisets differ                      claim=differ                   got=differ                   OK
+     x: [(np.float64(0.0), np.float64(0.0)), (np.float64(1.0), np.float64(2.0))]
+     y: [(np.float64(0.0), np.float64(1.0)), (np.float64(0.0), np.float64(2.0))]
+  the summand swap is a Jordan automorphism                claim=0                        got=0.00e+00                 OK
+    and it carries x to an element with the same component multiset claim=0                        got=0.0                      OK
+  Aut cannot mix nonisomorphic ideals (R vs Sym_2 have different rank/dim) claim=1 vs 3                   got=1 vs 3                   OK
+
+============================================================================================
+16. Proposition 7.9  --  relative frames: equal spectra, different pairings
+============================================================================================
+  <p,p> - <p,q'> = (alpha-beta)^2                          claim=0.062500000000           got=0.062500000000           OK
+    same in R^6 (carrier-independent)                      claim=0.062500000000           got=0.062500000000           OK
+    same in Sym_3(R) (carrier-independent)                 claim=0.062500000000           got=0.062500000000           OK
+    same in Herm_3(C) (carrier-independent)                claim=0.062500000000           got=0.062500000000           OK
+
+============================================================================================
+SUMMARY
+============================================================================================
+  every check passed.
+
+============================================================================================
+17. Proposition 3.3  --  direct-sum factorisation of the chart
+============================================================================================
+  (the canonical trace of a reducible EJA is NOT Trace(L_x)*r/n; that identity
+   needs dim/rank constant across the simple ideals.)
+  dim / rank of the direct sum                             claim=34/6                     got=34/6                     OK
+  Gamma_J(x) = (+)_a alpha_a Gamma_{J_a}(x_a)              claim=0                        got=5.77e-16                 OK
+  alpha = softmax(log Z_1, ..., log Z_s)                   claim=0                        got=1.43e-17                 OK
+  alpha_a = tr_{J_a} of the a-th block of Gamma_J(x)       claim=0                        got=2.36e-16                 OK
+  (alpha, p_1..p_s) -> (+)_a alpha_a p_a  recovers the state claim=0                        got=5.77e-16                 OK
+  each block of Gamma_J(x), rescaled by 1/alpha_a, is a state of J_a claim=1                        got=0.00e+00                 OK
+  sum_a alpha_a = 1 and each alpha_a > 0                   claim=yes                      got=1.000000000000 / min 0.023932 OK
+
+============================================================================================
+18. Corollary 6.7  --  zero-temperature limits of the Gibbs chart
+============================================================================================
+  H_3(O): lim_{beta->+inf} Gamma(beta x) = E_max/m_max     claim=0                        got=1.59e-15                 OK
+  H_3(O): lim_{beta->-inf} Gamma(beta x) = E_min/m_min     claim=0                        got=1.81e-14                 OK
+  H_3(O): the limit lies on the BOUNDARY of B_J (min eigenvalue 0) claim=0                        got=-8.60e-09                OK
+  H_3(O): tr of the limit is 1                             claim=1                        got=1.000000000000           OK
+  Herm_3(C): lim_{beta->+inf} Gamma(beta x) = E_max/m_max  claim=0                        got=0.00e+00                 OK
+  Herm_3(C): lim_{beta->-inf} Gamma(beta x) = E_min/m_min  claim=0                        got=1.57e-16                 OK
+  Herm_3(C): the limit lies on the BOUNDARY of B_J (min eigenvalue 0) claim=0                        got=-7.40e-17                OK
+  Herm_3(C): tr of the limit is 1                          claim=1                        got=1.000000000000           OK
+  R^6: lim_{beta->+inf} Gamma(beta x) = E_max/m_max        claim=0                        got=6.15e-16                 OK
+  R^6: lim_{beta->-inf} Gamma(beta x) = E_min/m_min        claim=0                        got=7.64e-10                 OK
+  R^6: the limit lies on the BOUNDARY of B_J (min eigenvalue 0) claim=0                        got=-9.92e-07                OK
+  R^6: tr of the limit is 1                                claim=1                        got=1.000000000000           OK
+
+============================================================================================
+19. Corollary 7.12, proof  --  cofactor route to pdet(C_w)
+============================================================================================
+  r=2: all principal cofactors equal prod_i w_i            claim=1.847739273113e-01       got=1.847739273113e-01..1.847739273113e-01 OK
+  r=2: pdet(C_w) = r * cofactor                            claim=3.695478546227e-01       got=3.695478546227e-01       OK
+  r=3: all principal cofactors equal prod_i w_i            claim=2.054351875420e-02       got=2.054351875420e-02..2.054351875420e-02 OK
+  r=3: pdet(C_w) = r * cofactor                            claim=6.163055626261e-02       got=6.163055626261e-02       OK
+  r=4: all principal cofactors equal prod_i w_i            claim=3.112468749757e-03       got=3.112468749757e-03..3.112468749757e-03 OK
+  r=4: pdet(C_w) = r * cofactor                            claim=1.244987499903e-02       got=1.244987499903e-02       OK
+  r=6: all principal cofactors equal prod_i w_i            claim=8.110850373109e-06       got=8.110850373109e-06..8.110850373109e-06 OK
+  r=6: pdet(C_w) = r * cofactor                            claim=4.866510223865e-05       got=4.866510223865e-05       OK
+
+============================================================================================
+20. Theorem 9.2, Lemma 9.10  --  polar factorisation and the rank-two derivative
+============================================================================================
+  P(q^{1/2})P(K^{1/2}) = P(S^{1/2}) U(q,K)  [left polar]   claim=0                        got=4.63e-12                 OK
+    P(S^{1/2}) is positive definite self-adjoint           claim=>0                       got=0.0077                   OK
+  one block (1,2): dU/dt = 4[L_z, L_c1]                    claim=0                        got=1.85e-06                 OK
+    h o K = ((k_i+k_j)/2) h                                claim=0                        got=4.97e-16                 OK
+    dS/dt|_0 = ((k_i+k_j)/2) h   [relative, Richardson]    claim=0                        got=2.79e-13                 OK
+    d(S^{-1/2})/dt|_0 = -rho h,  rho=(k_i+k_j)/(2 u_i u_j (u_i+u_j)) claim=0                        got=8.42e-12                 OK
+    dU/dt = -2rho P(K^{-1/2},h)P(K^{1/2}) + P(K^{-1/2})L_h P(K^{1/2}) claim=0                        got=1.85e-06                 OK
+    dU/dt has zero block-diagonal part                     claim=0                        got=0.00e+00                 OK
+  one block (1,3): dU/dt = 4[L_z, L_c1]                    claim=0                        got=3.68e-06                 OK
+    h o K = ((k_i+k_j)/2) h                                claim=0                        got=4.97e-16                 OK
+    dS/dt|_0 = ((k_i+k_j)/2) h   [relative, Richardson]    claim=0                        got=3.92e-14                 OK
+    d(S^{-1/2})/dt|_0 = -rho h,  rho=(k_i+k_j)/(2 u_i u_j (u_i+u_j)) claim=0                        got=1.82e-11                 OK
+    dU/dt = -2rho P(K^{-1/2},h)P(K^{1/2}) + P(K^{-1/2})L_h P(K^{1/2}) claim=0                        got=3.68e-06                 OK
+    dU/dt has zero block-diagonal part                     claim=0                        got=0.00e+00                 OK
+  one block (2,3): dU/dt = 4[L_z, L_c2]                    claim=0                        got=1.65e-06                 OK
+    h o K = ((k_i+k_j)/2) h                                claim=0                        got=1.92e-16                 OK
+    dS/dt|_0 = ((k_i+k_j)/2) h   [relative, Richardson]    claim=0                        got=1.41e-13                 OK
+    d(S^{-1/2})/dt|_0 = -rho h,  rho=(k_i+k_j)/(2 u_i u_j (u_i+u_j)) claim=0                        got=1.43e-11                 OK
+    dU/dt = -2rho P(K^{-1/2},h)P(K^{1/2}) + P(K^{-1/2})L_h P(K^{1/2}) claim=0                        got=1.65e-06                 OK
+    dU/dt has zero block-diagonal part                     claim=0                        got=0.00e+00                 OK
+
+============================================================================================
+21. Corollary 9.14  --  a positive spectral code (a_i > 0) keeps the output in the cone
+============================================================================================
+  a_i > 0  =>  v in Omega_J                                claim=>0                       got=0.200000                 OK
+    =>  O(q) = U v in Omega_J                              claim=>0                       got=0.200000                 OK
+    and O(q) is still noncentral                           claim=nonzero                  got=1.061446                 OK
+    V_i = a_i e lies in the closed cone (Prop. instrument applies) claim=>=0                      got=0.199999                 OK
+  full-frame injectivity on 3000 random (kappa, a) in R_{>0}^6 claim=0 failures               got=0                        OK
+
+============================================================================================
+22. Remark 6.4  --  Bregman form of the Jordan relative entropy
+============================================================================================
+  D_J(p||q) = eta(p) - eta(q) - <p-q, grad eta(q)>,  grad = log_J q + e claim=0.637842687041           got=0.637842687041           OK
+  D_J(p||q) = eta(p) - eta(q) - <p-q, grad eta(q)>,  grad = log_J q + e claim=1.120213766385           got=1.120213766385           OK
+  D_J(p||q) = eta(p) - eta(q) - <p-q, grad eta(q)>,  grad = log_J q + e claim=0.940599109675           got=0.940599109675           OK
+  D_J(p||q) = eta(p) - eta(q) - <p-q, grad eta(q)>,  grad = log_J q + e claim=1.282466545919           got=1.282466545919           OK
+  the e-term drops on trace-one differences: <p-q, e> = 0  claim=0                        got=2.78e-17                 OK
+
+============================================================================================
+23. Theorem 9.11  --  transporter-level injectivity needs no values
+============================================================================================
+  distinct kappa: rank of h -> A_h on the 24-dim frame tangent claim=24                       got=24                       OK
+  kappa=[2.3 1.1 0.4]: rank = sum_{k_i != k_j} d_ij        claim=24                       got=24                       OK
+  kappa=[2.3 2.3 0.4]: rank = sum_{k_i != k_j} d_ij        claim=16                       got=16                       OK
+  kappa=[0.7 0.7 0.7]: rank = sum_{k_i != k_j} d_ij        claim=0                        got=0                        OK
+  A_h c_1 = sum_{j>i} z_ij - sum_{j<i} z_ji                claim=0                        got=0.00e+00                 OK
+  A_h c_2 = sum_{j>i} z_ij - sum_{j<i} z_ji                claim=0                        got=0.00e+00                 OK
+  A_h c_3 = sum_{j>i} z_ij - sum_{j<i} z_ji                claim=0                        got=0.00e+00                 OK
+  A_h e = 0 (a derivation kills the unit)                  claim=0                        got=7.32e-16                 OK
+
+============================================================================================
+24. Proposition 9.13  --  the effect frame and the faithful operator representation
+============================================================================================
+  E_i(q) = U c_i is a Jordan frame: idempotent, orthogonal, sums to e claim=0                        got=4.35e-13                 OK
+  kappa=[2.3 1.1 0.4]: rank D(effect frame) = sum_{k_i != k_j} d_ij claim=24                       got=24                       OK
+  kappa=[2.3 2.3 0.4]: rank D(effect frame) = sum_{k_i != k_j} d_ij claim=16                       got=16                       OK
+  U|_{J_0} is orthogonal (26x26)                           claim=0                        got=2.43e-12                 OK
+  rho_0 faithful: U|_{J_0} = id  =>  U = id                claim=0                        got=0.00e+00                 OK
+  rank of h -> A_h|_{J_0} on the frame tangent             claim=24                       got=24                       OK
+
+============================================================================================
+25. Corollary 9.14  --  exact rank formula for the single-vector spectral code
+============================================================================================
+  rank = sum over edges in BOTH contrast graphs (kappa=[2.3 1.1 0.4], a=[1.7 0.9 0.2]) claim=24                       got=24                       OK
+  rank = sum over edges in BOTH contrast graphs (kappa=[2.3 1.1 0.4], a=[1.7 1.7 0.2]) claim=16                       got=16                       OK
+  rank = sum over edges in BOTH contrast graphs (kappa=[2.3 2.3 0.4], a=[1.7 0.9 0.2]) claim=16                       got=16                       OK
+  rank = sum over edges in BOTH contrast graphs (kappa=[2.3 2.3 0.4], a=[1.7 1.7 0.2]) claim=16                       got=16                       OK
+  rank = sum over edges in BOTH contrast graphs (kappa=[2.3 1.1 0.4], a=[0.5 0.5 0.5]) claim=0                        got=0                        OK
+
+============================================================================================
+26. Lemma 9.20  --  rank-two exchange: the flow reaches the transposition
+============================================================================================
+  ||z||^2 = 2 (block 12)                                   claim=2.0                      got=2.000000000000           OK
+    z o z = c_i + c_j                                      claim=0                        got=1.57e-16                 OK
+    D c_i = z, D c_j = -z, D z = 2(c_j - c_i)              claim=0                        got=6.28e-16                 OK
+    D c_3 = 0                                              claim=0                        got=0.00e+00                 OK
+    e^{tD}c_i = s/2 + (cos2t)/2 a + (sin2t)/2 z            claim=0                        got=1.81e-16                 OK
+    e^{(pi/2)D} exchanges c_1 and c_2, fixes c_3           claim=0                        got=5.47e-16                 OK
+    e^{(pi/2)D} is a Jordan automorphism                   claim=0                        got=0.0e+00                  OK
+  ||z||^2 = 2 (block 13)                                   claim=2.0                      got=2.000000000000           OK
+    z o z = c_i + c_j                                      claim=0                        got=0.00e+00                 OK
+    D c_i = z, D c_j = -z, D z = 2(c_j - c_i)              claim=0                        got=6.28e-16                 OK
+    D c_2 = 0                                              claim=0                        got=0.00e+00                 OK
+    e^{tD}c_i = s/2 + (cos2t)/2 a + (sin2t)/2 z            claim=0                        got=1.95e-16                 OK
+    e^{(pi/2)D} exchanges c_1 and c_3, fixes c_2           claim=0                        got=4.94e-16                 OK
+    e^{(pi/2)D} is a Jordan automorphism                   claim=0                        got=0.0e+00                  OK
+  ||z||^2 = 2 (block 23)                                   claim=2.0                      got=2.000000000000           OK
+    z o z = c_i + c_j                                      claim=0                        got=0.00e+00                 OK
+    D c_i = z, D c_j = -z, D z = 2(c_j - c_i)              claim=0                        got=0.00e+00                 OK
+    D c_1 = 0                                              claim=0                        got=0.00e+00                 OK
+    e^{tD}c_i = s/2 + (cos2t)/2 a + (sin2t)/2 z            claim=0                        got=1.25e-16                 OK
+    e^{(pi/2)D} exchanges c_2 and c_3, fixes c_1           claim=0                        got=3.60e-16                 OK
+    e^{(pi/2)D} is a Jordan automorphism                   claim=0                        got=0.0e+00                  OK
+  q(pi/2) = mu_2 c_1 + mu_1 c_2 + mu_3 c_3  (exactly q' of Prop. routing) claim=0                        got=1.46e-16                 OK
+    spectrum constant along the whole path                 claim=0                        got=1.67e-15                 OK
+
+============================================================================================
+27. Proposition 9.5, Proposition A.1  --  lossless polar coordinates and the doubled cone
+============================================================================================
+  (A_j) <-> (S; E_j):  A_j = P(S^{1/2}) E_j recovers the row claim=0                        got=1.94e-14                 OK
+  g_{q,K} e = S                                            claim=0                        got=5.65e-13                 OK
+  g_{q,K} = P(S^{1/2}) U  [relative]                       claim=0                        got=3.00e-11                 OK
+  commuting pair: U = id but S = q o K is nontrivial       claim=id / != e                got=1.2e-14 / 0.6093         OK
+    S = q o K for a commuting pair                         claim=0                        got=2.05e-15                 OK
+    (S/tr S, log tr S) reconstructs S                      claim=0                        got=2.48e-16                 OK
+  V_i + tau_i e in the cone                                claim=>0                       got=0.5000                   OK
+  doubled effects sum to the doubled unit                  claim=0                        got=0.00e+00                 OK
+  both doubled outputs positive                            claim=>=0                      got=2.5733                   OK
+  O_+ - O_- = sum_i P(E_i^{1/2}) V_i  (signed values recovered) claim=0                        got=6.67e-16                 OK
+
+============================================================================================
+28. Corollary 5.2  --  barycentric calibration selects beta = 1
+============================================================================================
+  H_3(O): DGamma(0)|_{J_0} = (1/r) id                      claim=0                        got=5.13e-11                 OK
+    beta=0.5: D(Gamma(beta .))(0)|_{J_0} = (beta/r) id     claim=0                        got=4.03e-11                 OK
+    beta=2.0: D(Gamma(beta .))(0)|_{J_0} = (beta/r) id     claim=0                        got=3.62e-11                 OK
+  Herm_3(C): DGamma(0)|_{J_0} = (1/r) id                   claim=0                        got=4.66e-11                 OK
+    beta=0.5: D(Gamma(beta .))(0)|_{J_0} = (beta/r) id     claim=0                        got=2.63e-11                 OK
+    beta=2.0: D(Gamma(beta .))(0)|_{J_0} = (beta/r) id     claim=0                        got=2.62e-11                 OK
+  R^6: DGamma(0)|_{J_0} = (1/r) id                         claim=0                        got=9.97e-12                 OK
+    beta=0.5: D(Gamma(beta .))(0)|_{J_0} = (beta/r) id     claim=0                        got=2.60e-11                 OK
+    beta=2.0: D(Gamma(beta .))(0)|_{J_0} = (beta/r) id     claim=0                        got=1.99e-11                 OK
+  R+R^5: DGamma(0)|_{J_0} = (1/r) id                       claim=0                        got=3.05e-11                 OK
+    beta=0.5: D(Gamma(beta .))(0)|_{J_0} = (beta/r) id     claim=0                        got=1.60e-11                 OK
+    beta=2.0: D(Gamma(beta .))(0)|_{J_0} = (beta/r) id     claim=0                        got=2.24e-12                 OK

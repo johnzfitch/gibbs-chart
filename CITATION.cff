@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Verification code for: Softmax Beyond the Simplex"
+abstract: >-
+  Numerical verification scripts, with transcripts of their runs, for the paper
+  "Softmax Beyond the Simplex: Gibbs Charts and Polar Transport on Euclidean
+  Jordan Algebras".
+type: software
+authors:
+  - family-names: Fitch
+    given-names: John Zachary
+    email: zack@internetuniverse.org
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0007-7953-1531"
+version: 1.0.0
+date-released: 2026-09-26
+repository-code: "https://github.com/johnzfitch/gibbs-chart"
+license: MIT
+keywords:
+  - softmax
+  - Euclidean Jordan algebra
+  - symmetric cone
+  - Gibbs state
+  - information geometry
+  - Monge-Ampere equation
+  - polar decomposition
+  - Albert algebra
+preferred-citation:
+  type: article
+  title: >-
+    Softmax Beyond the Simplex: Gibbs Charts and Polar Transport on
+    Euclidean Jordan Algebras
+  authors:
+    - family-names: Fitch
+      given-names: John Zachary
+      affiliation: "Independent Researcher"
+      orcid: "https://orcid.org/0009-0007-7953-1531"
+  year: 2026
+  url: "https://johnzfitch.github.io/johnzfitch/papers/gibbs-chart.pdf"
