@@ -77,6 +77,8 @@
 \Crefname{theorem}{Theorem}{Theorems}
 \crefname{proposition}{Proposition}{Propositions}
 \Crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
 
 \begin{document}
 
@@ -373,7 +375,7 @@ $\Vm_m = \Rb\oplus\Rb^m$, with
 $(a,u)\circ(b,v) = (ab + \langle u,v\rangle,\, av + bu)$ --- a Lorentz product, not
 the componentwise direct-sum product --- has
 rank $2$ and multiplicity $m-1$; it is simple for $m \ge 2$, while
-$\Vm_1\cong\Rb^2$ is split. The Albert algebra $H_3(\Ob)$ has $r=3$, $d=8$,
+$\Vm_1\cong\Rb^2$ is simplicial. The Albert algebra $H_3(\Ob)$ has $r=3$, $d=8$,
 $\dim = 3 + 24 = 27$, and $\Aut(H_3(\Ob)) = F_4$.
 \end{example}
 
@@ -1321,7 +1323,7 @@ observation that automorphisms of $\Rb^r$ permute the unique unordered frame.
 
 \begin{esplate}
 \esincludefig[width=0.86\linewidth]{figs/fig2-statespaces.pdf}{FIG.\ 3}{Two rank-$2$
-carriers, so two weights in each case. On the left the extreme points are two isolated
+carriers, $\Rb^2$ and the spin factor $\Vm_2 = \Rb\oplus\Rb^2$, so two weights in each case. On the left the extreme points are two isolated
 vertices and the interval is entirely weight; on the right they sweep a circle, and
 the frame contributes one dimension the weights cannot see.}
 \end{esplate}
@@ -1580,7 +1582,7 @@ and write $h = \sum_ah_{aa}+\sum_{a<b}h_{ab}$ accordingly. Then, with $p=\Gamma_
   \;=\;
   \sum_a w_a h_{aa}
   \;+\; \sum_{a<b}\Lm(w_a,w_b)\,h_{ab}
-  \;-\; p\sum_a w_a\tr_J(h_{aa})
+  \;-\; p\sum_a w_a\tr_J(h_{aa}) .
   \label{eq:coarse-diff}
 \end{equation}
 In particular, when the spectrum is simple, $E_a = c_a$ and \eqref{eq:coarse-diff}
@@ -1703,7 +1705,7 @@ $T_{\Gamma_J(x)}\Bst_J^{\circ}$,
 \begin{equation}
   \det\bigl(D\Gamma_J(x)\big|_{J_0}\bigr)
   \;=\;
-  r\Bigl(\prod_{i=1}^{r}w_i\Bigr)\prod_{i<j}\Lm(w_i,w_j)^{d_{ij}}
+  r\Bigl(\prod_{i=1}^{r}w_i\Bigr)\prod_{i<j}\Lm(w_i,w_j)^{d_{ij}} .
   \label{eq:jacobian}
 \end{equation}
 For a simple carrier of Peirce multiplicity $d$ this reads
@@ -1729,9 +1731,6 @@ $\mu_i = w_i$,
   \det\nolimits_{T_p\Bst_J^{\circ}}\nabla^2\eta_J(p)
   \;=\; \Bigl[\,r\prod_i\mu_i\prod_{i<j}\Lm(\mu_i,\mu_j)^{d_{ij}}\Bigr]^{-1},
 \]
-where $\det_{T_p\Bst_J^{\circ}}$ denotes the determinant of the Hessian of
-$\eta_J|_{\Bst_J^{\circ}}$ read on the tangent space
-$T_p\Bst_J^{\circ} = J_0$,
 all determinants again taken relative to the trace inner product.
 For the Albert algebra,
 \[
@@ -2098,7 +2097,7 @@ full automorphism groups. Under the stated restrictions every row but the first 
 simple; the first is the only frameless one (\Cref{thm:frameless}), and its
 ordered-frame set is finite, with $n!$ orderings, rather than empty. Two boundary
 cases sit just outside the ranges shown. At $m=1$ the spin factor is
-$\Vm_1\cong\Rb^2$, split rather than simple, with zero frame dimension. The
+$\Vm_1\cong\Rb^2$, simplicial rather than simple, with zero frame dimension. The
 quaternionic row starts at $r=3$ because its rank-two member is a spin factor,
 $\Herm_2(\Hb)\cong\Vm_5$ with $\Aut = O(5)$ and $\Hb P^1\cong S^4$;
 there $PSp(2)\cong SO(5)$ is only the identity component, since
@@ -3421,7 +3420,7 @@ $DO(e)[h] = \sum_{i<j}(a_i-a_j)z_{ij}$, and therefore
 Put an edge $ij$ in the \emph{key-contrast graph} when $\kappa_i\ne\kappa_j$ and in
 the \emph{readout-contrast graph} when $a_i\ne a_j$. Then \eqref{eq:two-graph} says
 that the visible tangent is $\bigoplus J_{ij}$ over the edges present in both, block
-by block; for $H_3(\Ob)$ every surviving edge contributes $8$ dimensions. The
+by block; for $H_3(\Ob)$ every surviving edge contributes $8$ dimensions. When the
 $a_i$ are pairwise distinct, $v$ is a \emph{simple-spectrum code} for the transported
 frame: the
 spectral idempotents of $\Ut v$ are then the $E_i(q)$, so the output determines the
@@ -4109,7 +4108,7 @@ gives $\Optr(\Pi_{\Frm}(q)\Pi_{\Frm}(q')) = \sum_{\alpha,\beta}\mathbf
 K_{\alpha\beta}$. Part (d) is frame-normalizer equivariance: the permutation
 computation is Step~5 of \Cref{thm:peircekernel}, and full $F_4$-invariance is a
 statement about simultaneous transport of the frame together with the queries, or
-about the label-free total kernel, not about a fixed $3\times3$ matrix of labelled
+about the label-free total kernel, not about a fixed $3\times3$ matrix of labeled
 channels.
 \end{proof}
 
@@ -4181,6 +4180,10 @@ is negative definite on the whole $24$-dimensional frame tangent.}
 \label{tab:readouts}
 \end{table}
 
+% Table 4 does not fit on the page where it is called; without this it floats
+% into the middle of the Conclusion. \newpage (not \clearpage) lets it head the
+% next page, above the section, instead of taking a float page of its own.
+\newpage
 \section{Conclusion}
 \label{sec:conclusion}
 
