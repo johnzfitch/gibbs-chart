@@ -379,8 +379,7 @@ $\Vm_1\cong\Rb^2$ is simplicial. The Albert algebra $H_3(\Ob)$ has $r=3$, $d=8$,
 $\dim = 3 + 24 = 27$, and $\Aut(H_3(\Ob)) = F_4$.
 \end{example}
 
-Once $J$ is fixed, its cone, trace, spectral calculus and Gibbs chart require no
-further choice. A carrier arrives with its cone, its trace, and its
+A carrier arrives with its cone, its trace, and its
 exponential already fixed, and the next section shows that this is enough to produce
 the map.
 
@@ -1252,11 +1251,11 @@ $c_i\circ c_i = c_i$ gives $2c_i\circ u_i = u_i$, so
 $u_i \in V_{1/2}(c_i) = \bigoplus_{j\neq i}J_{ij}$; write
 $u_i = \sum_{j\neq i}u_{ij}$ with $u_{ij}\in J_{ij}$. Linearizing
 $c_i\circ c_j = 0$ for $i\neq j$ gives $u_i\circ c_j + c_i\circ u_j = 0$, which on
-the block $J_{ij}$ reads $u_{ij} + u_{ji} = 0$. The constraint $\sum_k u_k = 0$ is
-automatic, since each $z_{ij}$ enters $u_i$ and $u_j$ with opposite signs. So the
+the block $J_{ij}$ reads $u_{ij} + u_{ji} = 0$. So the
 solution space of the linearized equations is parameterized by free choices
 $z_{ij}\in J_{ij}$ for $i<j$, via
-$u_i = \sum_{j>i}z_{ij} - \sum_{j<i}z_{ji}$.
+$u_i = \sum_{j>i}z_{ij} - \sum_{j<i}z_{ji}$. The constraint $\sum_k u_k = 0$ is
+automatic, since each $z_{ij}$ enters $u_i$ and $u_j$ with opposite signs.
 
 \step{realization}
 Every such solution is realized by an actual frame curve. For $z\in J_{ij}$ the
@@ -1499,9 +1498,9 @@ while simultaneous orbits of pairs retain additional relative-frame data.
 
 \begin{proof}
 Invariance is \Cref{prop:equivariance} together with preservation of the trace form.
-By \eqref{eq:overlap-pairing} the pairing is $\langle p,q\rangle = \alpha^\top M\beta$
-with $M$ the overlap matrix of the two frames, so it depends on the two spectra
-\emph{and} on $M$; here $M = \mathrm{id}$ for $q$ and $M$ the transposition $(1\,2)$
+By \eqref{eq:overlap-pairing} the pairing is $\langle p,q\rangle = \mu^\top M\nu$
+with $\mu,\nu$ the spectra of $p,q$ and $M$ the overlap matrix of the two frames,
+so it depends on the two spectra \emph{and} on $M$; here $M = \mathrm{id}$ for $q$ and $M$ the transposition $(1\,2)$
 for $q'$, giving
 $\langle p,q\rangle - \langle p,q'\rangle = (\alpha^2+\beta^2) - 2\alpha\beta$. The
 final sentence is \Cref{prop:chevalley} for the one-state claim, and the displayed
@@ -2123,7 +2122,8 @@ separate carriers, since for simple $J$ the pair $(r,d)$ already determines $J$ 
 isomorphism; it says what the source is a function of, which is a
 \emph{multiplicity count}.
 
-What a non-simplicial carrier supplies in the second sense is not a count. The
+What a non-simplicial carrier supplies beyond that multiplicity count --- the
+second of the two things --- is not a count. The
 blocks are modules, and the module structure first does work in
 \Cref{cor:albertadds}: the subgroup of $F_4$ fixing an ordered Albert frame
 pointwise is $\mathrm{Spin}(8)$, and the three edges carry
@@ -3073,8 +3073,8 @@ At $t = 0$ we have $q(0) = e$ and $S(0) = K$, so $\Ut(0) = P(K^{-1/2})P(K^{1/2})
 
 \step{evaluate on the frame}
 $P(K^{\pm1/2})$ acts on $\Rb c_k$ by $u_k^{\pm2}$ and on $J_{kl}$ by $(u_ku_l)^{\pm1}$.
-For $m\ne i,j$: $L_hc_m = 0$ and $L_{K^{-1/2}}c_m = u_m^{-1}c_m$ with $L_hc_m = 0$
-again, and $h\circ c_m = 0$, so both terms of \eqref{eq:Udot-closed} annihilate $c_m$.
+For $n\ne i,j$: $L_hc_n = h\circ c_n = 0$ and $L_{K^{-1/2}}c_n = u_n^{-1}c_n$,
+so both terms of \eqref{eq:Udot-closed} annihilate $c_n$.
 For $c_i$, the second term gives
 $u_i^2\,P(K^{-1/2})(\tfrac12h) = \tfrac{u_i}{2u_j}h$, while
 \[
@@ -3096,7 +3096,7 @@ and by the symmetry $i\leftrightarrow j$ (which fixes $\rho$ and $h$), $\dot{\Ut
 $\dot{\Ut}(0)$ is the derivative at the identity of a curve in $\Aut(J)$, hence a
 derivation, and so is $D_z$; put $\Delta = \dot{\Ut}(0)-D_z$. A derivation killing every
 $c_k$ preserves every Peirce block: for $x\in J_{kl}$, $c_k\circ\Delta x =
-\Delta(c_k\circ x) = \tfrac12\Delta x$, likewise for $c_l$, and $c_m\circ\Delta x = 0$
+\Delta(c_k\circ x) = \tfrac12\Delta x$, likewise for $c_l$, and $c_n\circ\Delta x = 0$
 otherwise. On the other hand $L_h$ and $L_{K^{-1/2}\circ h}$ are multiplications by
 elements of $J_{ij}$, so by the Peirce multiplication rules they carry each block into
 a \emph{different} block; conjugating by the block-diagonal $P(K^{\pm1/2})$ preserves
@@ -3991,7 +3991,7 @@ corresponding kernel and $\delta = \Optr\Pi$:
           \;=\; \ker\Ac_K
           \;=\; \bigoplus_{\kappa_i=\kappa_j}J_{ij} ,
         \]
-        and when $K$ has simple spectrum the second variation of $\Kr_{\Frm}$ is
+        and the second variation of $\Kr_{\Frm}$ is
         negative definite on the entire frame tangent;
   \item[(e)] the construction is equivariant: transporting the aggregate key, the
         frame and both queries by a common $g\in\Aut(J)$ leaves $\Kr$ unchanged.
@@ -4344,6 +4344,13 @@ functions and spectral mappings on Euclidean Jordan algebras,
 \bibitem{Baez2002} J.~C.~Baez, The octonions, \emph{Bull. Amer. Math. Soc.}
 \textbf{39} (2002), 145--205.
 
+\bibitem{BarakatLinLazarsfeldVarvitsiotis2025} A.~Barakat, W.~Lin, J.~Lazarsfeld,
+and A.~Varvitsiotis, Optimistic online learning in symmetric cone games,
+arXiv:2504.03592 (2025).
+
+\bibitem{BarnumHilgert2020} H.~Barnum and J.~Hilgert, Spectral properties of convex
+bodies, \emph{J. Lie Theory} \textbf{30} (2020), 315--344.
+
 \bibitem{BermanBerndtsson2013} R.~J.~Berman and B.~Berndtsson, Real
 Monge--Amp\`ere equations and K\"ahler--Ricci solitons on toric log Fano varieties,
 \emph{Ann. Fac. Sci. Toulouse Math.} (6) \textbf{22} (2013), no.~4, 649--711.
@@ -4351,13 +4358,6 @@ Monge--Amp\`ere equations and K\"ahler--Ricci solitons on toric log Fano varieti
 \bibitem{BermanBerndtsson2017} R.~J.~Berman and B.~Berndtsson, The volume of
 K\"ahler--Einstein Fano varieties and convex bodies, \emph{J. Reine Angew. Math.}
 \textbf{723} (2017), 127--152.
-
-\bibitem{BarakatLinLazarsfeldVarvitsiotis2025} A.~Barakat, W.~Lin, J.~Lazarsfeld,
-and A.~Varvitsiotis, Optimistic online learning in symmetric cone games,
-arXiv:2504.03592 (2025).
-
-\bibitem{BarnumHilgert2020} H.~Barnum and J.~Hilgert, Spectral properties of convex
-bodies, \emph{J. Lie Theory} \textbf{30} (2020), 315--344.
 
 \bibitem{Birkhoff1946} G.~Birkhoff, Tres observaciones sobre el \'algebra lineal,
 \emph{Univ.\ Nac.\ Tucum\'an Rev.\ Ser.~A} \textbf{5} (1946), 147--151.
@@ -4382,6 +4382,14 @@ fondamental de Minkowski, \emph{C. R. Acad. Sci. Paris} \textbf{258} (1964),
 \bibitem{FarautKoranyi1994} J.~Faraut and A.~Kor\'anyi, \emph{Analysis on Symmetric
 Cones}, Oxford Mathematical Monographs, Clarendon Press, 1994.
 
+\bibitem{KATA2026} A.~Ghriss and S.~Chakraborty, Kernelized linear attention:
+breaking the capacity wall with symmetric cones, arXiv:2607.17419v1 [cs.LG] (19 July
+2026).
+
+\bibitem{Gindikin1964} S.~G.~Gindikin, Analysis in homogeneous domains,
+\emph{Uspekhi Mat.\ Nauk} \textbf{19} (1964), no.~4, 3--92; English transl.,
+\emph{Russian Math.\ Surveys} \textbf{19} (1964), no.~4, 1--89.
+
 \bibitem{HardyLittlewoodPolya1952} G.~H.~Hardy, J.~E.~Littlewood, and
 G.~P\'olya, \emph{Inequalities}, 2nd ed., Cambridge University Press, 1952.
 
@@ -4399,14 +4407,6 @@ Algebras}, AMS Colloquium Publications \textbf{39}, 1968.
 algebraic generalization of the quantum mechanical formalism, \emph{Ann.\ of
 Math.\ (2)} \textbf{35} (1934), 29--64.
 
-\bibitem{Gindikin1964} S.~G.~Gindikin, Analysis in homogeneous domains,
-\emph{Uspekhi Mat.\ Nauk} \textbf{19} (1964), no.~4, 3--92; English transl.,
-\emph{Russian Math.\ Surveys} \textbf{19} (1964), no.~4, 1--89.
-
-\bibitem{KATA2026} A.~Ghriss and S.~Chakraborty, Kernelized linear attention:
-breaking the capacity wall with symmetric cones, arXiv:2607.17419v1 [cs.LG] (19 July
-2026).
-
 \bibitem{Koecher1999} M.~Koecher, \emph{The Minnesota Notes on Jordan Algebras
 and Their Applications} (A.~Krieg and S.~Walcher, eds.), Lecture Notes in
 Mathematics \textbf{1710}, Springer, 1999.
@@ -4414,15 +4414,15 @@ Mathematics \textbf{1710}, Springer, 1999.
 \bibitem{Lewis1996} A.~S.~Lewis, Convex analysis on the Hermitian matrices,
 \emph{SIAM J.\ Optim.} \textbf{6} (1996), 164--177.
 
-\bibitem{MartinsAstudillo2016} A.~F.~T.~Martins and R.~F.~Astudillo, From softmax
-to sparsemax: a sparse model of attention and multi-label classification,
-\emph{Proc.\ 33rd Int.\ Conf.\ Machine Learning (ICML)}, PMLR \textbf{48} (2016),
-1614--1623.
-
 \bibitem{Luders1951} G.~L\"uders, \"Uber die Zustands\"anderung durch den
 Me\ss{}proze\ss{}, \emph{Ann.\ Physik (6)} \textbf{8} (1951), 322--328; English
 transl.\ by K.~A.~Kirkpatrick, Concerning the state-change due to the measurement
 process, \emph{Ann.\ Phys.\ (Leipzig)} \textbf{15} (2006), 663--670.
+
+\bibitem{MartinsAstudillo2016} A.~F.~T.~Martins and R.~F.~Astudillo, From softmax
+to sparsemax: a sparse model of attention and multi-label classification,
+\emph{Proc.\ 33rd Int.\ Conf.\ Machine Learning (ICML)}, PMLR \textbf{48} (2016),
+1614--1623.
 
 \bibitem{McCrimmon2004} K.~McCrimmon, \emph{A Taste of Jordan Algebras},
 Universitext, Springer, 2004.
