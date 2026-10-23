@@ -6,6 +6,10 @@ Paper and verification code for
 > John Zachary Fitch, Independent Researcher. October 2026 revision (first version September 2026).
 > [![ORCID](https://img.shields.io/badge/ORCID-0009--0007--7953--1531-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0007-7953-1531)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23589727.svg)](https://doi.org/10.5281/zenodo.23589727)
+
+**DOI:** [10.5281/zenodo.23589727](https://doi.org/10.5281/zenodo.23589727) (all versions; resolves to the latest). Release `v1.1.0` is archived as [10.5281/zenodo.23589728](https://doi.org/10.5281/zenodo.23589728).
+
 Softmax is the normalized exponential of the simplest Euclidean Jordan algebra, R^n. The paper
 builds the same map on every Euclidean Jordan algebra, shows that ordinary softmax is the only
 version with no frame directions, and works out what the extra directions carry: a Hessian
