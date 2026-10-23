@@ -1,0 +1,30 @@
+seed 20261012
+algebra      rank    axiom 4    axiom 5   tr assoc    tr comm
+R               3   1.78e-15   1.78e-15   3.55e-15   8.88e-16
+R               4   1.78e-15   3.55e-15   4.44e-15   1.78e-15
+C               3   1.78e-15   3.55e-15   5.33e-15   1.78e-15
+C               4   3.55e-15   7.11e-15   7.11e-15   1.78e-15
+H               3   3.55e-15   5.33e-15   7.11e-15   1.78e-15
+H               4   7.11e-15   7.11e-15   1.42e-14   3.55e-15
+O               3   7.11e-15   8.88e-15   2.13e-14   1.78e-15
+O               4   3.65e+01   4.84e+01   3.73e-14   3.55e-15
+sedenions       3   7.11e-15   4.13e+01   2.84e-14   3.55e-15
+sedenions       4   8.68e+01   1.04e+02   6.39e-14   7.11e-15
+O (naive)       3   5.33e-15   5.44e+01   1.42e-14   1.78e-15
+  naive octonion rank 3, axiom 5 worst discrepancy by entry:
+  [[5.4e+01 1.1e-14 7.1e-15]
+   [3.6e-15 3.6e-15 3.6e-15]
+   [8.9e-16 8.9e-16 8.9e-16]]
+  sedenion rank 3, axiom 5 worst discrepancy by entry:
+  [[2.8e-14 4.2e+01 3.6e-15]
+   [7.1e-15 7.1e-15 8.9e-16]
+   [4.4e-16 4.4e-16 2.2e-16]]
+  octonion rank 4, axiom 4 worst discrepancy by entry:
+  [[4.4e-16 8.9e-16 3.6e-15 4.5e+01]
+   [0.0e+00 8.9e-16 1.8e-15 7.1e-15]
+   [0.0e+00 0.0e+00 4.4e-16 1.8e-15]
+   [0.0e+00 0.0e+00 0.0e+00 4.4e-16]]
+H_3(O):
+  (i)   t t* Hermitian (max err 0.0e+00); in the closed cone: True; max |det(t t*) - (t11 t22 t33)^2| = 3.2e-13  (200 samples)
+  (ii)  300 interior samples (min det 5.10e-01): max relative |t t* - X| = 3.3e-16
+  (iii) chart v v*, v = (1,u1,u2): max |X o X - tr(X) X|, |S2|, |det| = 2.3e-13  (200 samples)

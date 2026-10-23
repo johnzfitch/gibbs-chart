@@ -3,7 +3,7 @@
 Paper and verification code for
 
 > **Softmax Beyond the Simplex: Gibbs Charts and Polar Transport on Euclidean Jordan Algebras**
-> John Zachary Fitch, Independent Researcher. September 2026.
+> John Zachary Fitch, Independent Researcher. October 2026 revision (first version September 2026).
 > [![ORCID](https://img.shields.io/badge/ORCID-0009--0007--7953--1531-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0007-7953-1531)
 
 Softmax is the normalized exponential of the simplest Euclidean Jordan algebra, R^n. The paper
@@ -22,6 +22,7 @@ a polar transporter valued in Aut(J), which is F4 for the Albert algebra.
 python -m pip install -r requirements.txt
 python verify_core_identities.py      # about 20 s
 python verify_polar_extensions.py     # about 15 s
+python verify_talgebra.py             # about 1 min, NumPy only
 ```
 
 Both scripts build their carriers from scratch: octonions by Cayley-Dickson doubling, 3x3
@@ -35,7 +36,9 @@ rational arithmetic. Residuals differ in their last digits between machines and 
 and pass/fail does not. The two transcripts in this repo,
 [`verification-core-identities.txt`](verification-core-identities.txt) and
 [`verification-polar-extensions.txt`](verification-polar-extensions.txt), were produced on
-2026-09-26 with Python 3.14.6, NumPy 2.5.3 and SciPy 1.18.1.
+2026-09-26 with Python 3.14.6, NumPy 2.5.3 and SciPy 1.18.1. The third,
+[`verification-talgebra.txt`](verification-talgebra.txt), was produced on 2026-10-12 and
+reproduced exactly on 2026-10-23 with Python 3.14.6 and NumPy 2.5.0 (the script fixes its seed).
 
 The scripts check stated instances numerically. The proofs in the paper do not use them, and
 passing them is a narrower claim than the paper being correct.
@@ -43,7 +46,8 @@ passing them is a narrower claim than the paper being correct.
 ## What each script checks
 
 Section headings in the output name the statement each block checks, numbered as in the
-September 2026 revision of the paper.
+September 2026 revision of the paper. The October 2026 revision keeps every theorem,
+proposition, corollary, lemma and section number those headings use; only equation numbers moved.
 
 `verify_core_identities.py`
 
@@ -86,10 +90,26 @@ September 2026 revision of the paper.
 | 10 | Theorem 9.24: positive kernels from transported Peirce projections |
 | 11 | Proposition 9.25: the cross-channel Gram kernel |
 
+`verify_talgebra.py`
+
+| check | statement |
+|---|---|
+| axioms 4, 5 and trace | Appendix C: Vinberg's T-algebra axioms for the Hermitian matrix algebras over R, C, H and O, with the diagonal products projected to R |
+| naive row | Appendix C: without that projection the octonionic rank-3 case fails axiom 5 by an associator |
+| (i)-(iii) | Appendix C: t t* lies in the Albert cone, interior elements factor as t t*, and the chart v v* gives primitive elements |
+
 ## Rebuilding the paper
 
 The source uses my Etch & Sketch LaTeX kit (v2.5: `etch-math` and `etch-schematic`), which is
 not public yet, so the PDF here is the reference copy. It builds with LuaLaTeX in two passes.
+
+## Revisions
+
+- October 2026 (v1.1.0): corrects the sign in the remark on the logit row as a chart, adds
+  Remark "Why the carriers are Jordan", a remark on Vinberg's T-algebras, Section 9.10
+  (composition across tokens and an open nonclassicality test), Appendix C with
+  `verify_talgebra.py`, and eleven references.
+- September 2026 (v1.0.0): first public version.
 
 ## History
 

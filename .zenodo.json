@@ -1,0 +1,30 @@
+{
+  "title": "Softmax Beyond the Simplex: Gibbs Charts and Polar Transport on Euclidean Jordan Algebras",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Softmax is the normalized exponential of the simplicial Euclidean Jordan algebra \\(\\mathbb{R}^n\\). We study the same construction on an arbitrary finite-dimensional Euclidean Jordan algebra \\(J\\). Its normalized Jordan exponential descends to a real-analytic diffeomorphism \\(\\Gamma_J(x)=\\exp_J(x)/\\operatorname{tr}_J(\\exp_J x)\\) from \\(J/\\mathbb{R}e\\) onto the interior of the state space, which we call the Gibbs chart. Within continuous separable spectral normalizers, invariance under common score shifts determines the temperature family \\(\\Gamma_J(\\beta\\,\\cdot)\\), and first-order calibration at the barycenter selects \\(\\beta=1\\). The associated log-partition function is Legendre dual to spectral negative entropy.</p><p>The Hessian of that log-partition function separates into the usual softmax covariance on spectral weights and logarithmic-mean operators on the off-diagonal Peirce blocks. This yields an explicit Jacobian and a real Monge&ndash;Amp&egrave;re equation whose source is the determinant of the frame block. The source is identically one precisely for the simplicial carrier, the unique Euclidean Jordan carrier with no continuous frame directions; there the centered gradient image is the extremal Ehrhart simplex.</p><p>We then study canonical normalization of cone-valued query&ndash;key data. Adjoining the aggregate positive coordinate makes effect normalization lossless, while the normalized effects retain an \\(\\mathrm{Aut}(J)\\)-valued polar transporter. It is trivial for spectrally commuting pairs &mdash; and identically trivial exactly on the simplicial carrier &mdash; reduces to the polar unitary for matrix carriers, and is \\(F_4\\)-valued for the Albert algebra. It is invariant under separate rescalings of query and key, hence a function on the projectivized cone, while the radial factor carries the scale; the two channels couple at second order through the curvature bracket of the cone. At the identity query its linearization acts blockwise on the Peirce frame tangent and is injective when the aggregate key has simple spectrum. Representations of the transporter yield positive Jordan instruments, exact additive moment reductions for central values, relative-frame readouts, and positive semidefinite kernels from transported Peirce projections. Ordinary softmax remains the spectral law; non-simplicial carriers add canonical frame geometry and transport.</p><p>This record archives the paper (PDF and LaTeX source) together with its code and stored outputs. The paper and outputs are licensed CC BY 4.0; the code (all .py files) is MIT-licensed, as stated in the LICENSE file.</p>",
+  "creators": [
+    {
+      "name": "Fitch, John Zachary",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0007-7953-1531"
+    }
+  ],
+  "version": "v1.1.0",
+  "publication_date": "2026-10-23",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "softmax",
+    "Euclidean Jordan algebra",
+    "symmetric cone",
+    "Gibbs state",
+    "information geometry",
+    "Monge-Ampere equation",
+    "polar decomposition",
+    "Peirce decomposition",
+    "logarithmic mean",
+    "Albert algebra"
+  ],
+  "language": "eng"
+}

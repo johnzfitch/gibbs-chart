@@ -89,7 +89,7 @@ Euclidean Jordan Algebras}\\[10pt]
 {\footnotesize Independent Researcher}\\[1pt]
 {\footnotesize\ttfamily zack@internetuniverse.org}\\[1pt]
 {\footnotesize ORCID \href{https://orcid.org/0009-0007-7953-1531}{0009-0007-7953-1531}}\\[3pt]
-{\eshead\footnotesize September 2026}
+{\eshead\footnotesize October 2026}
 \end{center}
 
 \esrule
@@ -241,7 +241,12 @@ its complete spectral and Peirce-block differential and Jacobian, and use the
 cone-group polar factor to expose frame transport and its representation-valued
 readouts. That the carrier's state-space geometry is fixed by the algebra is itself a
 theorem: strongly symmetric spectral convex bodies are exactly the state spaces of
-simple Euclidean Jordan algebras and the simplices \cite{BarnumHilgert2020}.
+simple Euclidean Jordan algebras and the simplices \cite{BarnumHilgert2020}. Another
+route assumes neither spectrality nor self-duality: a homogeneous cone whose
+normalized automorphisms act transitively on pure states is self-dual, hence Jordan
+\cite{BarnumUdudecWetering2023}. \Cref{rmk:whyjordan} sets these hypotheses beside the
+two transports used here, and \Cref{rmk:talgebra} reads the Peirce data of a carrier
+as Vinberg's description of its cone.
 
 \section{Euclidean Jordan Carriers}
 \label{sec:prelim}
@@ -379,7 +384,134 @@ $\Vm_1\cong\Rb^2$ is simplicial. The Albert algebra $H_3(\Ob)$ has $r=3$, $d=8$,
 $\dim = 3 + 24 = 27$, and $\Aut(H_3(\Ob)) = F_4$.
 \end{example}
 
-A carrier arrives with its cone, its trace, and its
+\begin{remark}[Why the carriers are Jordan]\label{rmk:whyjordan}
+This paper assumes Jordan structure, and of the cone it then uses two transitive
+actions. The linear automorphism group $\Gc$ acts transitively on $\Om_J$
+(\Cref{rmk:intrinsic}), and the polar transporter takes values in
+$\Aut(J) = \operatorname{Stab}_G(e)$ (\Cref{thm:transporter}), which is exactly the
+group of cone automorphisms preserving the closed state space $\Bst_J$ of
+\Cref{def:chart}. Indeed
+$\tr_J(gx) = \langle g^{*}e, x\rangle$, so $g\in\Gc$ preserves $\Bst_J$ exactly when
+its adjoint fixes $e$; the cone is self-dual, so $g^{*}\in\Gc$, hence
+$g^{*}\in\Aut(J)$, and $\Aut(J)$ consists of orthogonal maps, so $g = (g^{*})^{-1}$
+lies in $\Aut(J)$ as well.
+
+Barnum, Ududec and van de Wetering \cite[Thm.~25]{BarnumUdudecWetering2023} prove a
+converse with self-duality removed from the hypotheses. Let $C$ be a closed, pointed,
+generating cone in a finite-dimensional real space and $\Bst$ a base of $C$. Suppose
+$C$ is \emph{homogeneous}: its linear automorphisms act transitively on its interior.
+Suppose $\Bst$ has \emph{pure transitivity}: the automorphisms of $C$ that preserve
+$\Bst$ act transitively on its extreme points. Then $C$ is self-dual, and by the
+Koecher--Vinberg theorem \cite{Koecher1958,Vinberg1960} it is the closed cone of
+squares of a Euclidean Jordan algebra. The proof runs through Vinberg's theory of
+homogeneous cones \cite{Vinberg1963,Vinberg1965}. The cone has a self-dual
+subcone, its \emph{kernel}, which is invariant under the base-preserving
+automorphisms and contains a pure state of $C$, and pure transitivity carries that
+pure state onto every other, so the kernel is all of $C$. Refined: pure transitivity
+holds exactly for the direct sums $W\oplus\cdots\oplus W$ of copies of one simple
+algebra, and \emph{continuous} pure transitivity, a continuous path of
+base-preserving images between any two pure states, holds exactly for the simple
+algebras \cite[Cor.~44--45]{BarnumUdudecWetering2023}.
+
+Read against this paper, the theorem says that the carrier class need not be
+postulated. A cone that supports a transitive positive transport, as the sections
+$P(x^{1/2})$ do here, and whose state-space-preserving automorphisms move any pure
+state to any other, is already one of the carriers of this section. Three
+qualifications apply.
+\begin{esenumerate}
+  \item[(a)] The hypothesis concerns the group $\Aut(J)$, not the set of values of
+  the transporter. The paper does not show that the values $\Ut(q,K)$ act
+  transitively on pure states, and the theorem does not need them to.
+  \item[(b)] The class the theorem delivers is larger than the frame-transitive
+  class of \Cref{def:frametransitive}. The simple carriers are exactly those with
+  continuous pure transitivity, and the simplicial carrier
+  $\Rb^r = \Rb\oplus\cdots\oplus\Rb$ has pure transitivity through permutations. But
+  $\Herm_2(\Cb)\oplus\Herm_2(\Cb)$ has pure transitivity too, through the
+  automorphisms of each summand and the swap, and it is not frame-transitive: no
+  automorphism carries an ordered frame whose first two primitives lie in one
+  summand to an ordered frame whose first two primitives lie in different summands.
+  The frame-transitive carriers are the pure-transitive ones with a single summand
+  or with repeated summand $\Rb$.
+  \item[(c)] The route of \cite{BarnumHilgert2020} quoted in the introduction assumes
+  spectrality and strong symmetry, which is transitivity on ordered sets of
+  perfectly distinguishable pure states and so includes transitivity on ordered
+  frames. Consistently with (b), it returns exactly the frame-transitive carriers,
+  while the route here assumes transitivity only on single pure states and returns
+  the larger class.
+\end{esenumerate}
+\end{remark}
+
+\begin{remark}[The Peirce data as a Vinberg T-algebra]\label{rmk:talgebra}
+Vinberg describes every homogeneous cone by a \emph{T-algebra}
+\cite[Ch.~III]{Vinberg1963}. This is a bigraded real algebra
+$T = \bigoplus_{i,j\le r}T_{ij}$ with $T_{ij}T_{jk}\subseteq T_{ik}$, diagonal spaces
+$T_{ii}\cong\Rb$, an involution $*$ exchanging $T_{ij}$ and $T_{ji}$, and a trace,
+subject to axioms that include
+\begin{equation}
+  t(uw) = (tu)w, \qquad t(uu^{*}) = (tu)u^{*}
+  \qquad (t,u,w \text{ upper triangular}).
+  \label{eq:talgebra-axioms}
+\end{equation}
+The cone is $\{tt^{*} : t \text{ upper triangular with nonnegative diagonal}\}$
+\cite[Props.~32--33]{BarnumUdudecWetering2023}. Write $n_{ij} = \dim T_{ij}$. An
+irreducible homogeneous cone is self-dual exactly when all $n_{ij}$ with $i\ne j$
+are equal and nonzero \cite{Vinberg1965}, \cite[\S3.3]{BarnumUdudecWetering2023}.
+
+For the matrix carriers $\Sym_r(\Rb)$, $\Herm_r(\Cb)$, $\Herm_r(\Hb)$ and for
+$H_3(\Ob)$, take $T$ to be the $r\times r$ matrices over the coefficient algebra, with
+the matrix product, every product landing on the diagonal replaced by its real part
+(as $T_{ii}\cong\Rb$ requires), and conjugate transpose as $*$. Then $T_{ij}$ with
+$i<j$ is the Peirce space $J_{ij}$ of \eqref{eq:frame-peirce} for the standard frame,
+$n_{ij} = d_{ij}$, and $\{tt^{*}\}$ is the Cholesky description of $\overline\Om_J$;
+\Cref{app:talgebra} checks the Albert case numerically. So the Peirce data
+$(r,d_{ij})$ used throughout --- a graph on the frame idempotents with edge weights
+$d_{ij}$ --- is the dimension data of a T-algebra. Self-duality is the statement
+that the edge weights are constant and nonzero on each simple summand, as
+\eqref{eq:dim-count} records. Homogeneous cones that are not self-dual are
+T-algebras whose edge dimensions vary inside an irreducible block, and none of them
+is a carrier.
+
+The two axioms in \eqref{eq:talgebra-axioms} are conditions on paths in this graph.
+An entry of $t(uw)$ is a sum of products $t_{ij}u_{jk}w_{kl}$ along paths
+$i\le j\le k\le l$ that only move upward. Such a product has three off-diagonal
+factors only when the four indices are distinct. At rank $r\le3$ every product has at
+most two off-diagonal factors and real numbers elsewhere, so the first axiom holds
+over any coefficient algebra. The second axiom goes back along an edge it has used:
+its $(1,2)$ entry compares $(t_{12}u_{23})\bar u_{23}$ with
+$t_{12}(u_{23}\bar u_{23})$, the right alternative law, and its diagonal entries
+differ by associators, whose real parts vanish. Hence over $\Ob$ the second axiom
+holds at rank $3$, because $\Ob$ is alternative. The first fails at rank $4$, in
+the $(1,4)$ entry, by the associator of three octonions. Over the sedenions, which
+are not alternative, the second axiom fails already at rank $3$, in the $(1,2)$
+entry. These bounds agree with Jacobson's coordinatization theorem: a Jordan algebra
+with $r\ge3$ connected supplementary idempotents is $H_r(D)$ with $D$ alternative,
+and associative when $r\ge4$ \cite{Jacobson1968,McCrimmon2004}. Vinberg's axioms
+separate the two bounds. The rank-$4$ bound on $\Ob$ comes from the open-path axiom,
+and the rank-$3$ exclusion of the sedenions from the returning-path axiom.
+
+Deleting the first row and column exhibits the cone as a \emph{Siegel cone} over the
+cone of the remaining rows \cite[\S\S3.1--3.2]{BarnumUdudecWetering2023}. Take the
+anchor $T_{11}\cong\Rb$, the off-diagonal space
+$\Rb^{p} = T_{21}\oplus\cdots\oplus T_{r1}$, and the remaining T-algebra $V$, with
+$B(u,u) = uu^{*}$. Then $(a,u,t)\in V\times\Rb^{p}\times\Rb$ lies in the cone exactly
+when $t\ge0$ and $ta - B(u,u)$ lies in the cone of $V$. In Peirce terms this is the
+decomposition $J = V_1(c_1)\oplus V_{1/2}(c_1)\oplus V_0(c_1)$ relative to the first
+primitive of the frame. For $H_3(\Ob)$ it reads $27 = 1 + 16 + 10$, with
+$V = H_2(\Ob)\cong\Vm_9$. Truong and Tun\c{c}el's description of the extreme rays of a
+Siegel cone \cite[Thm.~2]{TruongTuncel2004}, \cite[Thm.~41]{BarnumUdudecWetering2023}
+splits the pure states into two kinds. The first kind are the pure states of $V$,
+with $t = 0$ and therefore $u = 0$. The second kind are the rays through
+$(B(u,u),u,1)$ with $u\in\Rb^{p}$. For $H_3(\Ob)$ the second kind are the elements
+$vv^{*}$ with $v = (1,u_1,u_2)$ and $(u_1,u_2)\in\Ob^{2}\cong\Rb^{16}$, which after
+normalization form the affine chart of the octonionic projective plane. The first
+kind are the pure states of $H_2(\Ob)$, an $8$-sphere, the projective line at
+infinity. This is the cell decomposition $\Ob P^{2} = \Rb^{16}\cup S^{8}$. It
+parametrizes the pure states of the Albert carrier by one primitive of a frame and
+its Peirce space $V_{1/2}(c_1)$.
+\end{remark}
+
+Once $J$ is fixed, its cone, trace, spectral calculus and Gibbs chart require no
+further choice. A carrier arrives with its cone, its trace, and its
 exponential already fixed, and the next section shows that this is enough to produce
 the map.
 
@@ -2238,7 +2370,9 @@ carrier-valued values, and \Cref{sec:arch-full} exhibits the transporter differe
 as a filter on Peirce edges. Then the readouts: \Cref{sec:arch-moments} reduces the
 central-value branch to two additive carrier moments, \Cref{sec:arch-readout} treats
 relative-frame separation and orbit curvature, and \Cref{sec:arch-kernels} pairs
-transported Peirce projections into positive kernels.
+transported Peirce projections into positive kernels. \Cref{sec:arch-limits}
+records two things the construction does not contain: a composite of carriers, and a
+test of nonclassicality.
 
 \subsection{Scalar Normalization Forgets the Covariant Frame}
 \label{sec:arch-scalar}
@@ -3320,15 +3454,23 @@ every $k$,
   \label{eq:cosh-profile}
 \end{equation}
 so the one-parameter family of profiles $\bigl(2\cosh(u/2)\bigr)^{-k}$ has
-logarithmic derivatives that are $\tanh$ contrasts of gain $k/2$. The transporter's
-filter is the member of gain $\tfrac12$, read at $u = \delta_\kappa/2$: that is
-$\alpha_{ij}(K)$. Differentiating once more gives
-$\alpha_{ij}' = \tfrac18\operatorname{sech}^2(\delta_\kappa/4)$, which recovers the
+logarithmic derivatives that are $\tanh$ contrasts of gain $k/2$, with a minus sign
+because the profiles decay. The transporter's filter is the member of gain
+$\tfrac12$, read at $u = \delta_\kappa/2$, with that sign reversed:
+\[
+  \alpha_{ij}(K) \;=\; -\frac{d}{du}\Bigl[-\log\bigl(2\cosh(u/2)\bigr)\Bigr]_{u=\delta_\kappa/2}
+  \;=\; \tfrac12\tanh(\delta_\kappa/4) .
+\]
+Equivalently, $\alpha_{ij}$ is the logarithmic derivative of the growing profile
+$2\cosh(u/2)$, the case $k=-1$ of the family, read at the same point.
+Differentiating once more in $\delta_\kappa$ gives
+$d\alpha_{ij}/d\delta_\kappa = \tfrac18\operatorname{sech}^2(\delta_\kappa/4)$, which
+recovers the
 linearization $\alpha_{ij}(K) = \tfrac18(\log\kappa_i-\log\kappa_j)+O(\delta_\kappa^3)$
 already recorded in \Cref{thm:fullframe}, the cubic coefficient being $-1/384$. What
 is shared with a positional profile is the family and the fact that both arguments
 are gaps on a logarithmic scale; the weight $k$ is a free parameter in it, and
-$\alpha_{ij}$ fixes it at $k=1$. No numerical coincidence beyond that is claimed
+$\alpha_{ij}$ fixes it at $k=1$, up to the sign recorded above. No numerical coincidence beyond that is claimed
 here.
 \end{remark}
 
@@ -4180,10 +4322,72 @@ is negative definite on the whole $24$-dimensional frame tangent.}
 \label{tab:readouts}
 \end{table}
 
-% Table 4 does not fit on the page where it is called; without this it floats
-% into the middle of the Conclusion. \newpage (not \clearpage) lets it head the
-% next page, above the section, instead of taking a float page of its own.
-\newpage
+\subsection{Composition Across Tokens, and an Open Nonclassicality Test}
+\label{sec:arch-limits}
+
+Two limits of the construction are recorded here because they are structural rather
+than incidental. Neither is used elsewhere in the paper.
+
+\begin{remark}[Across tokens the construction is a classical mixture]\label{rmk:composite}
+Every construction above that involves more than one carrier element is a direct
+sum, never a composite of state spaces. The score row of
+\Cref{sec:arch-scalar} lives in $J^n = J\oplus\cdots\oplus J$; the signed-value lift
+of \Cref{app:signed} lives in the doubled carrier $J\oplus J$; non-simple carriers
+split as direct sums by \Cref{prop:directsum}; and the tensor products that do appear,
+$J\otimes\Rb^{d_v}$ in \Cref{sec:arch-moments} and $J\otimes W$ in \Cref{app:moments},
+pair the carrier with a value space that carries no cone of its own, the operator
+acting on the $J$ factor alone, so that $J\otimes\Rb^{d_v}$ is $d_v$ parallel copies
+of $J$. A direct sum of Euclidean Jordan algebras is a classical mixture of its
+summands: its state space is the convex hull of the summands' state spaces, with no
+joint states and in particular nothing that plays the role of entanglement.
+Equivalently, $J^n$ is the composite of $J$ with the simplicial carrier $\Rb^n$, and
+the token index is a classical register.
+
+For the exceptional carrier this is forced and not merely a choice. Barnum, Graydon
+and Wilce \cite{BarnumGraydonWilce2020} show that no composite of Euclidean Jordan
+algebras, in their sense, has the exceptional algebra $H_3(\Ob)$ as a direct summand,
+and that a composite of two Euclidean Jordan algebras one of which has an exceptional
+summand exists only when the other is a direct sum of one-dimensional algebras, that
+is, simplicial. So $H_3(\Ob)$ has no composite with itself, nor with $\Herm_2(\Cb)$,
+and the only composites available to an Albert-valued sequence model are those with
+classical carriers, of which $J^n$ is the one used here. For the special carriers
+$\Herm_r(\Cb)$ composites do exist, and a tensor-product layer across tokens is
+possible there in principle; it is not studied in this paper. The precise definition
+of a composite, and the hypotheses under which the exclusion holds, are those of
+\cite{BarnumGraydonWilce2020}.
+\end{remark}
+
+\begin{remark}[Simplex embeddability of the accessible fragment: an open test]\label{rmk:nonclassical}
+The paper contains no test of nonclassicality, and the material above poses one.
+Fix keys $k_1,\dots,k_m$ and a set $Q\subseteq\Om_J$ of queries. Each query
+contributes the effects $E_j(q) = \Ut(q,K)\widehat E_j$ of \Cref{thm:transporter},
+and a set $R\subseteq\Bst_J$ of probe states pairs against them as in
+\Cref{prop:routing}. The pair $(R,\{E_j(q)\}_{q\in Q,\,j\le m})$ is a prepare-measure
+fragment in the sense of Selby et al.\ \cite{SelbySchmidEtAl2023}. As $q$ ranges over
+$\Om_J$ the transporter moves the effect family through a continuous
+$\Aut(J)$-orbit, so the layer accesses a continuous family of measurements on a
+non-simplicial state space.
+
+A fragment admits a generalized-noncontextual ontological model exactly when it is
+simplex-embeddable \cite{SchmidSelbyEtAl2021}, and for finitely many states and
+effects simplex embeddability is decided by a linear program
+\cite{SelbyWolfeEtAl2024}. For the full theory of a carrier, with every state and every
+effect, the answer is already known: a theory satisfying the no-restriction hypothesis
+is noncontextual exactly when it is simplicial \cite{Shahandeh2021}, so the full
+theory of every non-simplicial $J$ is contextual. The open question is about the
+fragment a layer actually reaches. The identity query with the aligned keys
+\eqref{eq:diagonal-keys} reaches only the commuting family
+$E_j(e) = c_j$, whose statistics $\langle\rho,c_j\rangle$ factor through the
+diagonal of $\rho$ in one frame; that fragment is simplex-embeddable. Sweeping the
+query rotates the family by $\Ut(q,K)$, and \Cref{prop:routing}(d) and
+\Cref{prop:continuous} show that the statistics then depend on the relative frame
+continuously and nontrivially. A layer whose fragment fails the test --- and failure
+of any finite subfragment suffices, since a restriction of a simplex embedding is a
+simplex embedding --- would realize routing statistics that no noncontextual
+hidden-variable model reproduces. We expect this to happen for a non-simplicial
+carrier with distinct aggregate-key spectra, but it is not proved here.
+\end{remark}
+
 \section{Conclusion}
 \label{sec:conclusion}
 
@@ -4216,6 +4420,13 @@ normalization, symmetry, frame and transport are available. The carrier $\Rb^r$
 exposes only weights. The Albert carrier exposes the same three-way softmax together
 with three triality-related eight-dimensional frame channels. Softmax is therefore the
 frameless member of a carrier-dependent geometric mechanism.
+
+Two boundaries of the construction are recorded in \Cref{sec:arch-limits}. Across
+tokens it is a classical mixture of carriers, and for the Albert carrier no other
+composite exists (\Cref{rmk:composite}). Whether the measurement fragment a trained
+layer reaches is simplex-embeddable remains open (\Cref{rmk:nonclassical}). The
+carrier class itself need not be assumed: a homogeneous cone with pure transitivity
+is already a direct sum of copies of one simple carrier (\Cref{rmk:whyjordan}).
 
 \clearpage
 \appendix
@@ -4308,6 +4519,68 @@ contraction. The normalizer $S = P(q^{1/2})K$ depends on the sequence only throu
 $K$.
 \end{proof}
 
+\section{Vinberg's Axioms over the Octonions and the Sedenions}
+\label{app:talgebra}
+
+This appendix records the numerical check behind \Cref{rmk:talgebra}. For a
+Cayley--Dickson algebra $A\in\{\Rb,\Cb,\Hb,\Ob,\mathbb S\}$, with $\mathbb S$ the
+sedenions, let $T$ be the $r\times r$ matrices with off-diagonal entries in $A$ and
+real diagonal entries. The product is the matrix product in $A$, with every product
+that lands on the diagonal replaced by its real part. The involution is conjugate
+transpose and the trace is the sum of the diagonal. \Cref{tab:talgebra} reports the
+largest entrywise discrepancy of the two axioms \eqref{eq:talgebra-axioms}, and of
+trace associativity $\tr(a(bc)) = \tr((ab)c)$, over $60$ random draws per row with
+standard normal entries.
+
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lcccc}
+\toprule
+\estabhead{algebra} & \estabhead{rank} & \estabhead{$t(uw) = (tu)w$}
+  & \estabhead{$t(uu^{*}) = (tu)u^{*}$} & \estabhead{trace associativity} \\
+\midrule
+$\Rb$ & $3$, $4$ & $2\times10^{-15}$ & $4\times10^{-15}$ & $4\times10^{-15}$ \\
+$\Cb$ & $3$, $4$ & $4\times10^{-15}$ & $7\times10^{-15}$ & $7\times10^{-15}$ \\
+$\Hb$ & $3$, $4$ & $7\times10^{-15}$ & $7\times10^{-15}$ & $1\times10^{-14}$ \\
+$\Ob$ & $3$ & $7\times10^{-15}$ & $9\times10^{-15}$ & $2\times10^{-14}$ \\
+$\Ob$ & $4$ & $36.5$, entry $(1,4)$ & $48$ & $4\times10^{-14}$ \\
+$\mathbb S$ & $3$ & $7\times10^{-15}$ & $41$, entry $(1,2)$ & $3\times10^{-14}$ \\
+$\mathbb S$ & $4$ & $87$ & $104$ & $6\times10^{-14}$ \\
+$\Ob$, no projection & $3$ & $5\times10^{-15}$ & $54$, entry $(1,1)$ & $1\times10^{-14}$ \\
+\bottomrule
+\end{tabular}
+\caption{Largest entrywise discrepancy of Vinberg's axioms on the Hermitian-style
+matrix algebra over each coefficient algebra. Values near $10^{-14}$ are rounding;
+values of order $10$ are failures, located at the entry named. The last row omits
+the projection of diagonal products to their real parts and fails the second axiom
+on the diagonal by an associator with zero real part.}
+\label{tab:talgebra}
+\end{table}
+
+For $\Ob$ at rank $3$ the script also checks the following.
+\begin{esenumerate}
+  \item[(i)] For $200$ random upper-triangular $t$ with positive diagonal, $tt^{*}$ is
+  Hermitian and lies in the Albert cone, with trace, sum of principal $2\times2$
+  minors and determinant all nonnegative. Moreover
+  $\det(tt^{*}) = (t_{11}t_{22}t_{33})^{2}$ to within $3.2\times10^{-13}$. The parameter
+  count is $3 + 3\cdot8 = 27 = \dim H_3(\Ob)$.
+  \item[(ii)] For $300$ interior elements $X$, each a positive combination of $3$ to
+  $6$ random pure states drawn from the whole projective plane, the Cholesky
+  factorization computed from the bottom row up gives $tt^{*} = X$ to relative
+  accuracy $3.3\times10^{-16}$. Every sampled interior element of the Albert cone
+  therefore factors in this T-algebra.
+  \item[(iii)] For $200$ random $(u_1,u_2)\in\Ob^{2}$, the element $X = vv^{*}$ with
+  $v = (1,u_1,u_2)$ satisfies $X\circ X = \tr(X)X$, and its quadratic invariant and
+  determinant vanish, to within $2.3\times10^{-13}$. So the affine chart of
+  \Cref{rmk:talgebra} consists of primitive elements.
+\end{esenumerate}
+These are tests at random points, not proofs; the algebraic reasons are those given
+in \Cref{rmk:talgebra}. They test the construction against the axioms as stated in
+\cite[Defn.~31]{BarnumUdudecWetering2023}. We have not compared it with the T-algebra
+that Vinberg writes down for the exceptional cone.
+
 \esrule
 
 \begin{sloppypar}
@@ -4318,7 +4591,9 @@ numerically cross-check the identities used in
 {\renewcommand{\crefrangeconjunction}{--}%
  \Crefrange{sec:dual}{sec:arch} and
  Appendices~\ref{app:signed}--\ref{app:moments}}.
-The scripts and the transcripts of their runs are at
+A third, \texttt{verify\_talgebra.py}, runs the checks of \Cref{app:talgebra}.
+They accompany this manuscript as ancillary files, together with the transcripts of
+their runs, and are also at
 \href{https://github.com/johnzfitch/gibbs-chart}{\texttt{github.com/johnzfitch/gibbs-chart}}.
 The scripts are not used in the proofs.
 \end{sloppypar}
@@ -4348,8 +4623,15 @@ functions and spectral mappings on Euclidean Jordan algebras,
 and A.~Varvitsiotis, Optimistic online learning in symmetric cone games,
 arXiv:2504.03592 (2025).
 
+\bibitem{BarnumGraydonWilce2020} H.~Barnum, M.~A.~Graydon, and A.~Wilce, Composites
+and categories of Euclidean Jordan algebras, \emph{Quantum} \textbf{4} (2020), 359.
+
 \bibitem{BarnumHilgert2020} H.~Barnum and J.~Hilgert, Spectral properties of convex
 bodies, \emph{J. Lie Theory} \textbf{30} (2020), 315--344.
+
+\bibitem{BarnumUdudecWetering2023} H.~Barnum, C.~Ududec, and J.~van de Wetering,
+Self-duality and Jordan structure of quantum theory follow from homogeneity and pure
+transitivity, arXiv:2306.00362 [quant-ph] (2023; v2, 2026).
 
 \bibitem{BermanBerndtsson2013} R.~J.~Berman and B.~Berndtsson, Real
 Monge--Amp\`ere equations and K\"ahler--Ricci solitons on toric log Fano varieties,
@@ -4407,6 +4689,9 @@ Algebras}, AMS Colloquium Publications \textbf{39}, 1968.
 algebraic generalization of the quantum mechanical formalism, \emph{Ann.\ of
 Math.\ (2)} \textbf{35} (1934), 29--64.
 
+\bibitem{Koecher1958} M.~Koecher, Die Geod\"atischen von Positivit\"atsbereichen,
+\emph{Math.\ Ann.} \textbf{135} (1958), 192--202.
+
 \bibitem{Koecher1999} M.~Koecher, \emph{The Minnesota Notes on Jordan Algebras
 and Their Applications} (A.~Krieg and S.~Walcher, eds.), Lecture Notes in
 Mathematics \textbf{1710}, Springer, 1999.
@@ -4451,8 +4736,28 @@ Appl.} \textbf{244} (1996), 81--96.
 \bibitem{Rockafellar1970} R.~T.~Rockafellar, \emph{Convex Analysis}, Princeton
 University Press, 1970.
 
+\bibitem{SchmidSelbyEtAl2021} D.~Schmid, J.~H.~Selby, E.~Wolfe, R.~Kunjwal, and
+R.~W.~Spekkens, Characterization of noncontextuality in the framework of generalized
+probabilistic theories, \emph{PRX Quantum} \textbf{2} (2021), 010331.
+
+\bibitem{SelbySchmidEtAl2023} J.~H.~Selby, D.~Schmid, E.~Wolfe, A.~B.~Sainz,
+R.~Kunjwal, and R.~W.~Spekkens, Accessible fragments of generalized probabilistic
+theories, cone equivalence, and applications to witnessing nonclassicality,
+\emph{Phys. Rev. A} \textbf{107} (2023), 062203.
+
+\bibitem{SelbyWolfeEtAl2024} J.~H.~Selby, E.~Wolfe, D.~Schmid, A.~B.~Sainz, and
+V.~P.~Rossi, A linear program for testing nonclassicality and an open-source
+implementation, \emph{Phys. Rev. Lett.} \textbf{132} (2024), 050202.
+
+\bibitem{Shahandeh2021} F.~Shahandeh, Contextuality of general probabilistic
+theories, \emph{PRX Quantum} \textbf{2} (2021), 010330.
+
 \bibitem{SpringerVeldkamp2000} T.~A.~Springer and F.~D.~Veldkamp, \emph{Octonions,
 Jordan Algebras and Exceptional Groups}, Springer Monographs in Mathematics, 2000.
+
+\bibitem{TruongTuncel2004} V.~A.~Truong and L.~Tun\c{c}el, Geometry of homogeneous
+convex cones, duality mapping, and optimal self-concordant barriers,
+\emph{Math.\ Program.\ Ser.~A} \textbf{100} (2004), 295--316.
 
 \bibitem{Tsallis1988} C.~Tsallis, Possible generalization of Boltzmann--Gibbs
 statistics, \emph{J.\ Stat.\ Phys.} \textbf{52} (1988), 479--487.
@@ -4465,6 +4770,18 @@ IV: entropy and information, \emph{K\=odai Math.\ Sem.\ Rep.} \textbf{14} (1962)
 A.~N.~Gomez, {\L}.~Kaiser, and I.~Polosukhin, Attention is all you need,
 \emph{Advances in Neural Information Processing Systems} \textbf{30} (2017),
 5998--6008.
+
+\bibitem{Vinberg1960} E.~B.~Vinberg, Homogeneous cones, \emph{Dokl.\ Akad.\ Nauk
+SSSR} \textbf{133} (1960), 9--12; English transl.\ \emph{Soviet Math.\ Dokl.}
+\textbf{1} (1960), 787--790.
+
+\bibitem{Vinberg1963} E.~B.~Vinberg, The theory of convex homogeneous cones,
+\emph{Trudy Moskov.\ Mat.\ Obshch.} \textbf{12} (1963), 303--358; English transl.\
+\emph{Trans.\ Moscow Math.\ Soc.} \textbf{12} (1963), 340--403.
+
+\bibitem{Vinberg1965} E.~B.~Vinberg, The structure of the group of automorphisms of
+a homogeneous convex cone, \emph{Trudy Moskov.\ Mat.\ Obshch.} \textbf{13} (1965), 56--83;
+English transl.\ \emph{Trans.\ Moscow Math.\ Soc.} \textbf{13} (1965), 63--93.
 
 \bibitem{Yokota2009} I.~Yokota, Exceptional Lie groups,
 arXiv:0902.0431 [math.DG] (2009).
