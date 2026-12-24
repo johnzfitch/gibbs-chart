@@ -109,6 +109,15 @@ not public yet, so the PDF here is the reference copy. It builds with LuaLaTeX i
 
 ## Revisions
 
+- December 2026 (on `main` only; no tag, release or DOI, and not in the v1.1.0 archive):
+  Section 9.10 now answers the nonclassicality question it left open. The new Proposition 9.26
+  shows that aligned keys of unequal weight on a non-simplicial simple carrier give statistics
+  with no noncontextual model, and that sufficiently mixed keys admit one. Also corrected: the
+  account of where the rank-3 and rank-4 bounds on octonionic matrices come from in Vinberg's
+  axioms, the triality relation used for the Albert algebra, the statement of the Barnum,
+  Graydon and Wilce result on composites, and the claim about the equality case of Ehrhart's
+  inequality. Two references are added. Every earlier theorem, proposition, corollary, lemma
+  and section number is unchanged, and so are the scripts.
 - October 2026 (v1.1.0): corrects the sign in the remark on the logit row as a chart, adds
   Remark "Why the carriers are Jordan", a remark on Vinberg's T-algebras, Section 9.10
   (composition across tokens and an open nonclassicality test), Appendix C with

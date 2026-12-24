@@ -131,9 +131,10 @@ $F_4$-valued for the Albert algebra. It is invariant under separate rescalings o
 query and key, hence a function on the projectivized cone, while the radial factor
 carries the scale; the two channels couple at second order through the curvature
 bracket of the cone. At the identity query its linearization acts
-blockwise on the Peirce frame tangent and is injective when the aggregate key has
-simple spectrum. Representations of the transporter yield positive Jordan instruments,
-exact additive moment reductions for central values, relative-frame readouts, and
+blockwise on the Peirce frame tangent and is injective there when the aggregate key has
+simple spectrum. The normalized effects define positive Jordan instruments, with
+exact additive moment reductions for central values; representations of the transporter
+give relative-frame readouts and
 positive semidefinite kernels from transported Peirce projections. Ordinary softmax
 remains the spectral law; non-simplicial carriers add canonical frame geometry and
 transport.
@@ -168,8 +169,9 @@ stipulations. The simplex is not a target chosen for softmax to land in; it is t
 trace-one base of the carrier's own cone. Within the separable spectral class
 considered here, the exponential is not one positive
 function among many; it is the lift that carries an element with no positivity into
-the cone, and the theorem below says that under separability it is the only such
-lift compatible with common score shifts. The identity
+the cone, and \Cref{thm:unique} says that under separability, at rank at least two, the
+only continuous lifts compatible with common score shifts are $C\exp_J(\beta\,\cdot\,)$:
+the exponential up to a temperature and a constant that normalization cancels. The identity
 $\softmax(x + a\one) = \softmax(x)$, ordinarily described as the numerical
 convenience licensing max-subtraction, is the statement that the map factors through
 the projectivized cone: the additive gauge $\Rb e$ upstairs becomes the
@@ -476,18 +478,23 @@ An entry of $t(uw)$ is a sum of products $t_{ij}u_{jk}w_{kl}$ along paths
 $i\le j\le k\le l$ that only move upward. Such a product has three off-diagonal
 factors only when the four indices are distinct. At rank $r\le3$ every product has at
 most two off-diagonal factors and real numbers elsewhere, so the first axiom holds
-over any coefficient algebra. The second axiom goes back along an edge it has used:
+over any coefficient algebra. The second axiom turns back at its last step,
+$i\le j\le k\ge l$, and at rank $3$ a product with three off-diagonal factors must
+return to a vertex it has already visited:
 its $(1,2)$ entry compares $(t_{12}u_{23})\bar u_{23}$ with
 $t_{12}(u_{23}\bar u_{23})$, the right alternative law, and its diagonal entries
 differ by associators, whose real parts vanish. Hence over $\Ob$ the second axiom
 holds at rank $3$, because $\Ob$ is alternative. The first fails at rank $4$, in
-the $(1,4)$ entry, by the associator of three octonions. Over the sedenions, which
+the $(1,4)$ entry, by the associator of three octonions. So does the second, since at
+rank $4$ the path $1\to2\to4\to3$ visits four distinct vertices and the $(1,3)$ entry
+contains the associator of $t_{12}$, $u_{24}$ and $\bar u_{34}$. Over the sedenions, which
 are not alternative, the second axiom fails already at rank $3$, in the $(1,2)$
 entry. These bounds agree with Jacobson's coordinatization theorem: a Jordan algebra
 with $r\ge3$ connected supplementary idempotents is $H_r(D)$ with $D$ alternative,
-and associative when $r\ge4$ \cite{Jacobson1968,McCrimmon2004}. Vinberg's axioms
-separate the two bounds. The rank-$4$ bound on $\Ob$ comes from the open-path axiom,
-and the rank-$3$ exclusion of the sedenions from the returning-path axiom.
+and associative when $r\ge4$ \cite{Jacobson1968,McCrimmon2004}. In Vinberg's axioms
+the two bounds have different sources. The rank-$4$ bound on $\Ob$ comes from paths
+through four distinct vertices, which occur in both axioms, and the rank-$3$ exclusion
+of the sedenions from the returning paths of the second axiom alone.
 
 Deleting the first row and column exhibits the cone as a \emph{Siegel cone} over the
 cone of the remaining rows \cite[\S\S3.1--3.2]{BarnumUdudecWetering2023}. Take the
@@ -1974,8 +1981,10 @@ the unique maximizer of $\Src_J$.
 \step{from the simple-spectrum locus to all of $J_0$}
 Steps~1 and~2 use \eqref{eq:jacobian}, which is stated at simple spectrum. Both sides
 of \eqref{eq:monge-ampere} are continuous on $J_0$: the left because $\Psi_J$ is
-real-analytic, the right because the unordered eigenvalue list of $\Gamma_J(x)$ depends
-continuously on $x$ and $\Lm$ is continuous on $(0,\infty)^2$. The discriminant of the
+real-analytic, the right because $\Lm$ is continuous on $(0,\infty)^2$ and, for each
+simple ideal of $J$, the unordered list of eigenvalues of the component of $\Gamma_J(x)$
+in that ideal depends continuously on $x$; the source is a symmetric function of each
+of these lists, since $d_{ij}$ is constant inside an ideal and zero between ideals. The discriminant of the
 characteristic polynomial is a polynomial on $J_0$ that does not vanish identically
 when $r\ge2$, since $\sum_i\lambda_ic_i$ with distinct $\lambda_i$ summing to zero is
 traceless with simple spectrum; so the simple-spectrum locus is dense and open in
@@ -2126,20 +2135,14 @@ particular classes of rational polytopes \cite{BermanBerndtsson2017}, with the
 equality case in those classes settled in \cite{NillPaffenholz2014}; a proof in every
 dimension is reported in \cite{TenAdvances2026}, where the classification of the
 equality case is left open. \Cref{cor:ehrhart} does not depend on any of this: it
-computes the lattice data and the volume of $K_r$ directly. And unlike the Bergman
-route to the inequality, the convexity used here comes from the Gibbs variational
-theorem and needs no identification of a distinguished Gram entry with a full Bergman
-kernel.
+computes the lattice data and the volume of $K_r$ directly, and the convexity used here
+comes from the Gibbs variational theorem.
 
-The independence also runs the other way, and that direction carries more content.
-With the inequality reported in every dimension while its equality case is left
-open, an equality body produced by an unrelated route is a datum for that
-classification rather than a consequence of it. \Cref{cor:ehrhart} supplies one in
-every dimension $m = r-1$: the body $K_r = r\Delta^{r-1}-e$, its lattice data, and a
-potential $\varphi_{\Rb^r}$ solving $\det\nabla^2\varphi = e^{-\varphi}$ with
-$\nabla\varphi(J_0) = \operatorname{int}K_r$, all read off the Gibbs chart of the
-simplicial carrier. The claim is about the route and not about the body: $K_r$ is
-the expected extremal simplex, and \Cref{cor:ehrhart} classifies nothing.
+Nor does \Cref{cor:ehrhart} bear on the open equality case. The body $K_r$ is the known
+extremal simplex, so it gives no new equality body and classifies nothing. What the
+Gibbs chart of the simplicial carrier adds, in every dimension $m = r-1$, is an explicit
+potential for that body: $\varphi_{\Rb^r}$ solves $\det\nabla^2\varphi = e^{-\varphi}$
+with $\nabla\varphi(J_0) = \operatorname{int}K_r$.
 
 The multiplicity data in the source are the same data that control symmetric-cone
 integration. For a \emph{simple} carrier they are the pair $(r,d)$: the rank appears
@@ -2191,9 +2194,10 @@ carriers side by side before the frame is put to work.
 \section{Carrier Atlas: The Weight--Frame Tradeoff}
 \label{sec:table}
 
-\Cref{tab:instances} collects the standard carrier families; all entries follow from
+\Cref{tab:instances} collects the standard carrier families. The dimensions and
+extreme points follow from
 \Cref{thm:frametangent} and \Cref{prop:extreme} with the multiplicities of
-\Cref{ex:carriers}.
+\Cref{ex:carriers}; the automorphism groups are classical.
 
 \begin{table}[h]
 \centering
@@ -2371,8 +2375,9 @@ as a filter on Peirce edges. Then the readouts: \Cref{sec:arch-moments} reduces 
 central-value branch to two additive carrier moments, \Cref{sec:arch-readout} treats
 relative-frame separation and orbit curvature, and \Cref{sec:arch-kernels} pairs
 transported Peirce projections into positive kernels. \Cref{sec:arch-limits}
-records two things the construction does not contain: a composite of carriers, and a
-test of nonclassicality.
+records two limits: across tokens the construction contains no composite of carriers,
+and with aligned keys of unequal weight, on a non-simplicial simple carrier, its readout
+has no noncontextual model.
 
 \subsection{Scalar Normalization Forgets the Covariant Frame}
 \label{sec:arch-scalar}
@@ -2905,8 +2910,8 @@ projectivization that turns the cone into the state space and the projectivizati
 that the transporter is blind to are one quotient appearing on both sides of
 Figure~1. The polar factorization accordingly splits cone-valued data into a
 channel that carries scale and a channel structurally incapable of carrying it,
-and effect normalization is exactly the projection onto the second. The coordinate
-$\log\tr_JS$ in $\mathscr T(q,K)$ is what puts the first one back.
+and effect normalization discards the first. The coordinate
+$\log\tr_JS$ in $\mathscr T(q,K)$ is what puts the scale back.
 
 That is the whole of the independence between the two channels. It does not
 survive composition.
@@ -3134,7 +3139,11 @@ $k_1,\dots,k_m\in\overline\Om_J$ with $m$ arbitrary, whose total
   \label{eq:aggregate-key}
 \end{equation}
 is written in a Jordan frame $(c_i)$ diagonalizing it; and write
-$\Ac_K(h) = D_q\Ut(e,K)[h]$ for the differential of the transporter at $q = e$. The
+$\Ac_K(h) = D_q\Ut(e,K)[h]$ for the differential of the transporter at $q = e$. It
+vanishes on the diagonal $\bigoplus_k\Rb c_k$, because $\exp_J(th)$ and $K$ are then
+diagonal in one frame and \Cref{prop:transportcases}(a) applies, so we regard $\Ac_K$ as
+a map on the frame tangent $\bigoplus_{i<j}J_{ij}$; kernels and ranks below refer to
+that domain. The
 second hypothesis aligns the individual keys with that frame,
 \begin{equation}
   m = r,
@@ -3408,8 +3417,8 @@ $\alpha_{ij}$ of degree zero, which is the last column of the table.
 
 The degrees are not a coincidence between two formulas. By \Cref{prop:projective}
 the transporter cannot see the size of anything, $\Ut(\mu q,\lambda K) = \Ut(q,K)$,
-so every quantity built from $\Ut$ alone is a function of log-gaps and of nothing
-else; $\alpha_{ij}$ had no choice. The chart, by contrast, is the gradient of a
+so for a fixed relative frame $\Ut$ depends on the spectra of $q$ and $K$ only through
+their log-gaps; $\alpha_{ij}$ had no choice. The chart, by contrast, is the gradient of a
 potential, and \Cref{cor:hessian} is a metric on a state space that has a size.
 The last row reads a probe state rather than a key: its coefficient
 $-(\mu_i-\mu_j)^2$ is a squared difference rather than a gap, homogeneous of degree
@@ -4015,7 +4024,8 @@ preserves each Peirce block, and in the standard matrix model of $H_3(\Ob)$ thos
 blocks are the three off-diagonal octonion slots. The stabilizer of the diagonal frame
 in $F_4$ is $\mathrm{Spin}(8)$, realized as the group of triples
 $(\alpha_1,\alpha_2,\alpha_3)\in SO(8)^3$ satisfying
-$(\alpha_1x)(\alpha_2y) = \alpha_3(xy)$ and acting on the three slots by $\alpha_1$,
+$(\alpha_1x)(\alpha_2y) = \overline{\alpha_3(\overline{xy})}$ and acting on the matrix
+entries in positions $(2,3)$, $(3,1)$, $(1,2)$ by $\alpha_1$,
 $\alpha_2$, $\alpha_3$ respectively \cite[Thms.~1.16.2 and 2.7.1]{Yokota2009}; the
 first component is the vector representation and the other two the half-spin
 representations, and the outer automorphism group $S_3$ permutes them
@@ -4322,7 +4332,7 @@ is negative definite on the whole $24$-dimensional frame tangent.}
 \label{tab:readouts}
 \end{table}
 
-\subsection{Composition Across Tokens, and an Open Nonclassicality Test}
+\subsection{Composition Across Tokens, and a Test of Nonclassicality}
 \label{sec:arch-limits}
 
 Two limits of the construction are recorded here because they are structural rather
@@ -4344,11 +4354,10 @@ Equivalently, $J^n$ is the composite of $J$ with the simplicial carrier $\Rb^n$,
 the token index is a classical register.
 
 For the exceptional carrier this is forced and not merely a choice. Barnum, Graydon
-and Wilce \cite{BarnumGraydonWilce2020} show that no composite of Euclidean Jordan
-algebras, in their sense, has the exceptional algebra $H_3(\Ob)$ as a direct summand,
-and that a composite of two Euclidean Jordan algebras one of which has an exceptional
-summand exists only when the other is a direct sum of one-dimensional algebras, that
-is, simplicial. So $H_3(\Ob)$ has no composite with itself, nor with $\Herm_2(\Cb)$,
+and Wilce \cite{BarnumGraydonWilce2020} show that a composite of two Euclidean Jordan
+algebras, in their sense, can have the exceptional algebra $H_3(\Ob)$ as a direct summand
+of a factor or of the composite only when one of the two factors is a direct sum of
+one-dimensional algebras, that is, simplicial. So $H_3(\Ob)$ has no composite with itself, nor with $\Herm_2(\Cb)$,
 and the only composites available to an Albert-valued sequence model are those with
 classical carriers, of which $J^n$ is the one used here. For the special carriers
 $\Herm_r(\Cb)$ composites do exist, and a tensor-product layer across tokens is
@@ -4357,35 +4366,136 @@ of a composite, and the hypotheses under which the exclusion holds, are those of
 \cite{BarnumGraydonWilce2020}.
 \end{remark}
 
-\begin{remark}[Simplex embeddability of the accessible fragment: an open test]\label{rmk:nonclassical}
-The paper contains no test of nonclassicality, and the material above poses one.
-Fix keys $k_1,\dots,k_m$ and a set $Q\subseteq\Om_J$ of queries. Each query
-contributes the effects $E_j(q) = \Ut(q,K)\widehat E_j$ of \Cref{thm:transporter},
-and a set $R\subseteq\Bst_J$ of probe states pairs against them as in
-\Cref{prop:routing}. The pair $(R,\{E_j(q)\}_{q\in Q,\,j\le m})$ is a prepare-measure
-fragment in the sense of Selby et al.\ \cite{SelbySchmidEtAl2023}. As $q$ ranges over
-$\Om_J$ the transporter moves the effect family through a continuous
-$\Aut(J)$-orbit, so the layer accesses a continuous family of measurements on a
-non-simplicial state space.
+The second limit concerns classical models of the readout. Fix keys $k_1,\dots,k_m$, a
+set $Q\subseteq\Om_J$ of queries and a set $R\subseteq\Bst_J$ of probe states. Each
+query contributes the effects $E_j(q) = \Ut(q,K)\widehat E_j$ of
+\Cref{thm:transporter}, and the probe states pair against them as in
+\Cref{prop:routing}. This is a prepare-measure fragment in the sense of Selby et al.\
+\cite{SelbySchmidEtAl2023}. A \emph{noncontextual model} of it is a measurable space
+$\Lambda$, a probability measure $\mu_\rho$ on $\Lambda$ for each probe state and a
+response function $\xi_E:\Lambda\to[0,1]$ for each effect, with
+\[
+  \langle\rho,E\rangle \;=\; \int_\Lambda\xi_E\,d\mu_\rho ,
+\]
+such that every linear relation among the states holds among the $\mu_\rho$, every
+linear relation among the effects holds among the $\xi_E$, and $\xi_e = 1$. For
+finite $\Lambda$ this is simplex embeddability \cite{SchmidSelbyEtAl2021}.
 
-A fragment admits a generalized-noncontextual ontological model exactly when it is
-simplex-embeddable \cite{SchmidSelbyEtAl2021}, and for finitely many states and
-effects simplex embeddability is decided by a linear program
-\cite{SelbyWolfeEtAl2024}. For the full theory of a carrier, with every state and every
-effect, the answer is already known: a theory satisfying the no-restriction hypothesis
-is noncontextual exactly when it is simplicial \cite{Shahandeh2021}, so the full
-theory of every non-simplicial $J$ is contextual. The open question is about the
-fragment a layer actually reaches. The identity query with the aligned keys
-\eqref{eq:diagonal-keys} reaches only the commuting family
-$E_j(e) = c_j$, whose statistics $\langle\rho,c_j\rangle$ factor through the
-diagonal of $\rho$ in one frame; that fragment is simplex-embeddable. Sweeping the
-query rotates the family by $\Ut(q,K)$, and \Cref{prop:routing}(d) and
-\Cref{prop:continuous} show that the statistics then depend on the relative frame
-continuously and nontrivially. A layer whose fragment fails the test --- and failure
-of any finite subfragment suffices, since a restriction of a simplex embedding is a
-simplex embedding --- would realize routing statistics that no noncontextual
-hidden-variable model reproduces. We expect this to happen for a non-simplicial
-carrier with distinct aggregate-key spectra, but it is not proved here.
+\begin{inlineprop}[When a layer has a noncontextual model]\label{prop:contextual}
+Let $K = \sum_i\kappa_ic_i\in\Om_J$ as in \eqref{eq:aggregate-key}.
+\begin{esenumerate}
+  \item[(a)] Let $c,c'\in J$ be primitive idempotents with
+  $t = \langle c,c'\rangle\in(0,1)$. Then $c+c'$ has the simple eigenvalues
+  $1\pm\sqrt t$, with primitive idempotents $\rho_\pm$; $c-c'$ has the simple
+  eigenvalues $\pm\sqrt{1-t}$, with primitive idempotents $\sigma_\pm$; all other
+  eigenvalues are $0$, and $\rho_++\rho_- = \sigma_++\sigma_-$. The effects $c,c'$ and
+  the four states $\rho_\pm,\sigma_\pm$ have no noncontextual model: every such model
+  would satisfy
+  \[
+    \langle\rho_+-\rho_-,\,c+c'\rangle+\langle\sigma_+-\sigma_-,\,c-c'\rangle\;\le\;2 ,
+  \]
+  while the left side equals $2\bigl(\sqrt t+\sqrt{1-t}\bigr)>2$.
+  \item[(b)] Take the aligned keys $k_i = \kappa_ic_i$ of \eqref{eq:diagonal-keys}, and
+  suppose $\kappa_i\ne\kappa_j$ for some $i<j$ with $J_{ij}\ne0$. For
+  $0\ne h\in J_{ij}$ and all small $s\ne0$, the effects $E_i(e) = c_i$ and
+  $E_i(\exp_J(sh))$ satisfy the hypothesis of (a). So two queries and four probe states
+  already give statistics with no noncontextual model.
+  \item[(c)] Let $J$ be simple of rank $r\ge2$ with Peirce multiplicity $d$, and put
+  $\beta = 2/(2+rd)$. If the smallest eigenvalue of each $\widehat E_j$ is at least
+  $(1-\beta)\tr_J(\widehat E_j)/r$, then the fragment with all queries $Q = \Om_J$ and all
+  states $R = \Bst_J$ has a noncontextual model with $\Lambda$ finite.
+\end{esenumerate}
+\end{inlineprop}
+
+\begin{proof}
+\emph{(a)} Put $w = c\circ c'$, $v = c+c'$ and $k = c-c'$. Since $V_1(c) = \Rb c$ and
+$P(c)$ is the projection onto it, $P(c)c' = tc$, that is, $c\circ w = \tfrac12(w+tc)$;
+likewise $c'\circ w = \tfrac12(w+tc')$. Hence
+\[
+  v^{\circ2} = v+2w,\qquad k^{\circ2} = v-2w = 2v-v^{\circ2},\qquad
+  v\circ w = w+\tfrac t2v,\qquad k\circ w = \tfrac t2k,\qquad k\circ v = k ,
+\]
+and so $k^{\circ3} = (1-t)k$ and $v^{\circ3} = 2v^{\circ2}-(1-t)v$. The nonzero
+eigenvalues of $k$ are therefore among $\pm\sqrt{1-t}$, and $\tr_Jk = 0$,
+$\tr_Jk^{\circ2} = 2-2t$ give each of them multiplicity one. Those of $v$ are among
+$1\pm\sqrt t$, and $\tr_Jv = 2$, $\tr_Jv^{\circ2} = 2+2t$ again give multiplicity one.
+On these eigenvalues $(2x-x^2)/(1-t) = 1$, so
+\[
+  \rho_++\rho_- \;=\; \frac{2v-v^{\circ2}}{1-t} \;=\; \frac{k^{\circ2}}{1-t}
+  \;=\; \sigma_++\sigma_- .
+\]
+The left side of the inequality is $2\sqrt t+2\sqrt{1-t}$, whose square is
+$4+8\sqrt{t(1-t)}>4$.
+
+In a noncontextual model the last display gives
+$\mu_{\rho_+}+\mu_{\rho_-} = \mu_{\sigma_+}+\mu_{\sigma_-} =: \nu$, a measure of total mass
+$2$. The differences $\mu_{\rho_+}-\mu_{\rho_-}$ and $\mu_{\sigma_+}-\mu_{\sigma_-}$ have
+total mass zero and are bounded in absolute value by $\nu$. With $\xi = \xi_c$ and
+$\xi' = \xi_{c'}$ the left side is therefore at most
+\[
+  \int_\Lambda\bigl(|\xi+\xi'-1|+|\xi-\xi'|\bigr)\,d\nu
+  \;=\;\int_\Lambda\max\bigl(|2\xi-1|,|2\xi'-1|\bigr)\,d\nu\;\le\;2 .
+\]
+
+\emph{(b)} By \eqref{eq:diagonal-keys} and \Cref{thm:transporter},
+$E_i(q) = \Ut(q,K)c_i$ is a primitive idempotent, equal to $c_i$ at $q = e$. By
+\Cref{lem:polarderiv} its derivative along $\exp_J(sh)$ at $s = 0$ is a nonzero multiple
+of $h$. So for small $s\ne0$ it differs from $c_i$ and has inner product with $c_i$ close
+to $1$. Primitive idempotents have norm one, so distinct ones have inner product less
+than $1$.
+
+\emph{(c)} Average over the primitive idempotents with their $\Aut(J)$-invariant
+probability measure and put $T(x) = r\int\langle x,c\rangle c\,dc$. This operator is
+self-adjoint and commutes with $\Aut(J)$. Permutations of a Jordan frame are realized by
+automorphisms, so an element fixed by $\Aut(J)$ has equal eigenvalues; hence
+$\int c\,dc = e/r$ and $Te = e$. On $J_0$ it is a scalar. Indeed an eigenspace in $J_0$
+contains some $x = \sum_i\lambda_ic_i$ with $\lambda_i\ne\lambda_j$; exchanging $c_i$ and
+$c_j$ and subtracting shows that it contains $c_i-c_j$, hence, by frame transitivity, all
+differences of orthogonal primitive idempotents, and these span $J_0$. Taking traces,
+$r = 1+\beta'(\dim J-1)$ with $\dim J-1 = (r-1)(1+rd/2)$, so the scalar is
+$\beta' = 2/(2+rd) = \beta$. The integral $\int c\otimes c\,dc$ lies in the convex hull of a
+compact set in a finite-dimensional space, so by Carath\'eodory there are finitely many
+primitive idempotents $c_\lambda$ and weights $p_\lambda$ with
+$T(x) = r\sum_\lambda p_\lambda\langle x,c_\lambda\rangle c_\lambda$. Define
+\[
+  \mu_\rho(\lambda) = r\,p_\lambda\langle\rho,c_\lambda\rangle,
+  \qquad
+  \xi_E(\lambda) = \langle T^{-1}E,c_\lambda\rangle,
+  \qquad
+  T^{-1}E = \beta^{-1}\Bigl(E-(1-\beta)\frac{\tr_JE}{r}\,e\Bigr) .
+\]
+Both are linear, $\sum_\lambda\mu_\rho(\lambda) = \langle\rho,Te\rangle = 1$,
+$\xi_e = 1$, and $\sum_\lambda\mu_\rho(\lambda)\xi_E(\lambda)
+= \langle\rho,T\,T^{-1}E\rangle = \langle\rho,E\rangle$. The hypothesis says
+$T^{-1}\widehat E_j\in\overline\Om_J$. It depends only on the spectrum, so it holds for
+every $E_j(q) = \Ut(q,K)\widehat E_j$, and then $\xi_{E_j(q)}\ge0$. These functions sum to
+$\xi_e = 1$ over $j$, so they take values in $[0,1]$.
+\end{proof}
+
+\begin{remark}[What decides it is the keys, not the aggregate]\label{rmk:nonclassical}
+With every state and every effect allowed the answer was known: such a theory is
+noncontextual exactly when it is simplicial \cite{Shahandeh2021}. \Cref{prop:contextual}
+concerns the fragment a layer reaches. The identity query with aligned keys reaches only the commuting family
+$E_j(e) = c_j$, whose statistics factor through the diagonal of $\rho$ in one frame; that
+fragment is simplex-embeddable. One more query leaves it, once two aggregate-key
+eigenvalues joined by a nonzero Peirce block differ.
+
+A simple aggregate-key spectrum does not suffice without the alignment. The keys
+$k_j = w_jK$ with $\sum_jw_j = 1$ have $\widehat E_j = w_je$ and a constant readout, whatever
+the spectrum of $K$. Between the two, the mixed keys
+$k_i = (1-\varepsilon)\kappa_ic_i+\varepsilon K/r$ have the same aggregate $K$ and
+$\widehat E_i = (1-\varepsilon)c_i+\varepsilon e/r$, and (c) applies to them on a simple carrier
+as soon as $\varepsilon\ge rd/(rd+2)$, which is $12/13$ for $H_3(\Ob)$. We do not claim that
+this threshold is sharp.
+
+The inequality in (a) is the one behind two-bit parity-oblivious multiplexing
+\cite{SpekkensEtAl2009}, and only the linear relation among the four states is used. For
+quantum measurements tested on all states, preparation noncontextuality is joint
+measurability \cite{TavakoliUola2020}; the model in (c) is a joint measurement of all the
+effects. For given finite sets, embeddability is decided by a linear program
+\cite{SelbyWolfeEtAl2024}. A layer that fails the test can still be computed
+classically; what fails is a model that respects the linear relations among states and
+effects.
 \end{remark}
 
 \section{Conclusion}
@@ -4410,9 +4520,10 @@ carrier, where \Cref{thm:frameless} leaves it nothing to act on
 (\Cref{cor:framelesstransport}). At the identity query, simple
 spectrum of the aggregate key makes its linearization injective on the full frame
 tangent, where it acts as a contrast filter on Peirce edges (\Cref{thm:fullframe}).
-Representations of this transporter produce effect frames, positive instruments,
-additive-moment reductions, relative-frame readouts, and positive orbit kernels
-(\Cref{prop:orbitkernel,thm:peircekernel}).
+The normalized effects define positive instruments and, for central values, reduce to
+additive moments (\Cref{prop:instrument,thm:moments}); representations of the
+transporter produce effect frames, relative-frame readouts, and positive orbit kernels
+(\Cref{prop:effectframe,prop:orbitkernel,thm:peircekernel}).
 
 The conclusion is structural rather than prescriptive. Choosing a carrier fixes,
 before any learned parameter is introduced, which notions of positivity,
@@ -4422,9 +4533,10 @@ with three triality-related eight-dimensional frame channels. Softmax is therefo
 frameless member of a carrier-dependent geometric mechanism.
 
 Two boundaries of the construction are recorded in \Cref{sec:arch-limits}. Across
-tokens it is a classical mixture of carriers, and for the Albert carrier no other
-composite exists (\Cref{rmk:composite}). Whether the measurement fragment a trained
-layer reaches is simplex-embeddable remains open (\Cref{rmk:nonclassical}). The
+tokens it is a classical mixture of carriers, and the Albert carrier has composites
+only with simplicial carriers (\Cref{rmk:composite}). On a non-simplicial simple carrier, aligned keys of
+unequal weight give statistics with no noncontextual model, and sufficiently mixed keys
+admit one (\Cref{prop:contextual}). The
 carrier class itself need not be assumed: a homogeneous cone with pure transitivity
 is already a direct sum of copies of one simple carrier (\Cref{rmk:whyjordan}).
 
@@ -4752,8 +4864,16 @@ implementation, \emph{Phys. Rev. Lett.} \textbf{132} (2024), 050202.
 \bibitem{Shahandeh2021} F.~Shahandeh, Contextuality of general probabilistic
 theories, \emph{PRX Quantum} \textbf{2} (2021), 010330.
 
+\bibitem{SpekkensEtAl2009} R.~W.~Spekkens, D.~H.~Buzacott, A.~J.~Keehn, B.~Toner, and
+G.~J.~Pryde, Preparation contextuality powers parity-oblivious multiplexing,
+\emph{Phys. Rev. Lett.} \textbf{102} (2009), 010401.
+
 \bibitem{SpringerVeldkamp2000} T.~A.~Springer and F.~D.~Veldkamp, \emph{Octonions,
 Jordan Algebras and Exceptional Groups}, Springer Monographs in Mathematics, 2000.
+
+\bibitem{TavakoliUola2020} A.~Tavakoli and R.~Uola, Measurement incompatibility and
+steering are necessary and sufficient for operational contextuality, \emph{Phys. Rev.
+Research} \textbf{2} (2020), 013011.
 
 \bibitem{TruongTuncel2004} V.~A.~Truong and L.~Tun\c{c}el, Geometry of homogeneous
 convex cones, duality mapping, and optimal self-concordant barriers,
