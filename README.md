@@ -8,7 +8,7 @@ Paper, verification code and Lean proofs for
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23589727.svg)](https://doi.org/10.5281/zenodo.23589727)
 
-**DOI:** [10.5281/zenodo.23589727](https://doi.org/10.5281/zenodo.23589727) (all versions; resolves to the latest). Release `v1.1.0` is archived as [10.5281/zenodo.23589728](https://doi.org/10.5281/zenodo.23589728).
+**DOI:** [10.5281/zenodo.23589727](https://doi.org/10.5281/zenodo.23589727) (all versions; resolves to the latest). Release `v1.2.0` is archived as [10.5281/zenodo.25731926](https://doi.org/10.5281/zenodo.25731926), and `v1.1.0` as [10.5281/zenodo.23589728](https://doi.org/10.5281/zenodo.23589728).
 
 Softmax is the normalized exponential of the simplest Euclidean Jordan algebra, R^n. The paper
 builds the same map on every Euclidean Jordan algebra, shows that ordinary softmax is the only
