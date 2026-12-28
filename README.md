@@ -1,9 +1,9 @@
 # Softmax Beyond the Simplex
 
-Paper and verification code for
+Paper, verification code and Lean proofs for
 
 > **Softmax Beyond the Simplex: Gibbs Charts and Polar Transport on Euclidean Jordan Algebras**
-> John Zachary Fitch, Independent Researcher. October 2026 revision (first version September 2026).
+> John Zachary Fitch, Independent Researcher. December 2026 revision, 74 pages (first version September 2026).
 > [![ORCID](https://img.shields.io/badge/ORCID-0009--0007--7953--1531-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0007-7953-1531)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23589727.svg)](https://doi.org/10.5281/zenodo.23589727)
@@ -19,6 +19,7 @@ a polar transporter valued in Aut(J), which is F4 for the Albert algebra.
 - Paper: [`gibbs-chart.pdf`](gibbs-chart.pdf), also at
   <https://johnzfitch.github.io/johnzfitch/papers/gibbs-chart.pdf>
 - Source: [`gibbs-chart.tex`](gibbs-chart.tex), figures in [`figs/`](figs/)
+- Lean proofs: [`lean/`](lean/README.md)
 
 ## Running the checks
 
@@ -50,7 +51,7 @@ passing them is a narrower claim than the paper being correct.
 ## What each script checks
 
 Section headings in the output name the statement each block checks, numbered as in the
-September 2026 revision of the paper. The October 2026 revision keeps every theorem,
+September 2026 revision of the paper. The October and December 2026 revisions keep every theorem,
 proposition, corollary, lemma and section number those headings use; only equation numbers moved.
 
 `verify_core_identities.py`
@@ -102,6 +103,13 @@ proposition, corollary, lemma and section number those headings use; only equati
 | naive row | Appendix C: without that projection the octonionic rank-3 case fails axiom 5 by an associator |
 | (i)-(iii) | Appendix C: t t* lies in the Albert cone, interior elements factor as t t*, and the chart v v* gives primitive elements |
 
+## Lean proofs
+
+[`lean/`](lean/README.md) has machine-checked proofs, in Lean 4 with Mathlib. The library `GibbsChart` develops
+the theory of Euclidean Jordan algebras that the paper uses, without a classification, and proves the numbered
+results of the paper on it. [`lean/GibbsChart/README.md`](lean/GibbsChart/README.md) lists each result with its
+Lean name and names the parts that are only quoted.
+
 ## Rebuilding the paper
 
 The source uses my Etch & Sketch LaTeX kit (v2.5: `etch-math` and `etch-schematic`), which is
@@ -109,15 +117,17 @@ not public yet, so the PDF here is the reference copy. It builds with LuaLaTeX i
 
 ## Revisions
 
-- December 2026 (on `main` only; no tag, release or DOI, and not in the v1.1.0 archive):
-  Section 9.10 now answers the nonclassicality question it left open. The new Proposition 9.26
-  shows that aligned keys of unequal weight on a non-simplicial simple carrier give statistics
-  with no noncontextual model, and that sufficiently mixed keys admit one. Also corrected: the
-  account of where the rank-3 and rank-4 bounds on octonionic matrices come from in Vinberg's
-  axioms, the triality relation used for the Albert algebra, the statement of the Barnum,
-  Graydon and Wilce result on composites, and the claim about the equality case of Ehrhart's
-  inequality. Two references are added. Every earlier theorem, proposition, corollary, lemma
-  and section number is unchanged, and so are the scripts.
+- December 2026 (v1.2.0): Section 9.10 answers the nonclassicality question that it left open. The
+  new Proposition 9.26 shows that aligned keys of unequal weight on a non-simplicial simple carrier
+  give statistics with no noncontextual model, and that sufficiently mixed keys admit one. The folder
+  [`lean/`](lean/README.md) with machine-checked proofs is new. Also corrected: the account of where
+  the rank-3 and rank-4 bounds on octonionic matrices come from in Vinberg's axioms, the triality
+  relation used for the Albert algebra, the statement of the Barnum, Graydon and Wilce result on
+  composites, and the claim about the equality case of Ehrhart's inequality. The proofs of
+  Corollary 7.2, Proposition 9.3(c) and Corollary 9.22 say what is proved in Lean and what is quoted.
+  Two references are added. The text is rewritten to be easier to read, and the paper has a statement
+  on the use of AI. Every earlier theorem, proposition, corollary, lemma and section number is
+  unchanged, and so are the scripts.
 - October 2026 (v1.1.0): corrects the sign in the remark on the logit row as a chart, adds
   Remark "Why the carriers are Jordan", a remark on Vinberg's T-algebras, Section 9.10
   (composition across tokens and an open nonclassicality test), Appendix C with

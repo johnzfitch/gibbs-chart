@@ -4,7 +4,7 @@ The paper (gibbs-chart.tex, the compiled PDF, and figs/) is licensed under the
 Creative Commons Attribution 4.0 International License (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/
 
-The verification code (all .py files) is
+The verification code (all .py files) and the Lean proofs (lean/) are
 licensed under the MIT License:
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
